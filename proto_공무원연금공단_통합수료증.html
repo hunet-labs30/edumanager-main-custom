@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공무원연금공단 통합수료증 프로토타입</title>
+<style>
+:root{--red:#e60012;--text:#333;--sub:#888;--line:#e5e5e5}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f2f2;font-family:"Malgun Gothic",sans-serif;color:var(--text);font-size:14px}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:10px 24px;display:flex;gap:10px;align-items:center;font-size:12px;color:var(--sub)}
+.top b{color:var(--text);font-size:14px}
+.top .r{margin-left:auto;display:flex;gap:6px}
+.top button{border:1px solid var(--line);background:#fff;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:12px}
+.top button.on{background:#333;color:#fff;border-color:#333}
+@media(max-width:1000px){#wrap.pc{grid-template-columns:150px 1fr;gap:0 14px}.gnb{gap:14px;font-size:12px;flex-wrap:wrap}.side h3{font-size:15px;padding:18px 14px}.side div{padding:10px 14px;font-size:12px}}
+.filter label,.filter .note,th,.pill{white-space:nowrap}
+.wrap{max-width:560px;margin:24px auto;padding:0 12px}
+#wrap.pc{max-width:1200px;display:grid;grid-template-columns:220px 1fr;gap:0 32px}
+#wrap.pc>.box,#wrap.pc>.hint{grid-column:2}
+#wrap:not(.pc) .side,#wrap:not(.pc)~.gnb{display:none}
+.side{grid-column:1;grid-row:1/3;align-self:start;border:1px solid var(--line);background:#fff;border-radius:14px;overflow:hidden}
+.side h3{margin:0;background:#e60012;color:#fff;font-size:18px;padding:26px 20px}
+.side div{padding:13px 20px;border-bottom:1px solid #eee;font-size:14px;color:#444;display:flex;justify-content:space-between}
+.side div.cur{font-weight:bold;color:#111}
+.side small{display:block;padding:8px 20px 8px 28px;font-size:13px;color:#555;border-bottom:1px solid #eee}
+.side small.on{font-weight:bold;color:#111}
+.gnb{background:#fff;border-bottom:2px solid #e60012;display:flex;gap:34px;justify-content:center;padding:16px;font-size:15px;color:#333}
+.gnb b{color:#e60012}
+.box{background:#fff;border:1px solid var(--line);padding:26px 24px 8px}
+h2{margin:0 0 14px;font-size:20px;padding-bottom:14px;border-bottom:1px solid #ccc}
+.period{text-align:center;margin:26px 0 8px}
+.period select{border:0;background:none;font-size:18px;font-family:inherit;cursor:pointer;color:var(--text)}
+.issue-row{display:flex;justify-content:flex-end}
+.btn-issue{background:var(--red);color:#fff;border:0;border-radius:3px;padding:11px 22px;font-size:14px;cursor:pointer}
+.filter{display:flex;align-items:center;gap:14px;margin:14px 0 8px;font-size:12px}
+.filter label{display:flex;align-items:center;gap:4px;cursor:pointer}
+.filter .note{margin-left:auto;color:var(--red);font-size:11px;white-space:normal;text-align:right}
+.cb{width:18px;height:18px;accent-color:#444}
+table{width:100%;border-collapse:collapse;border-top:2px solid var(--red)}
+th{padding:12px 6px;font-weight:normal;font-size:12px;color:#555;border-bottom:1px solid var(--line)}
+td{padding:14px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.c{text-align:center;font-size:12px;color:#777}
+.ck{width:36px;text-align:center}
+.ttl{display:flex;gap:8px;align-items:flex-start}
+.badge{flex:none;font-size:10px;color:#fff;border-radius:10px;padding:3px 7px;margin-top:2px}
+.badge.on{background:#e57373}.badge.off{background:#6f8fb5}
+.ttl b{font-weight:normal;font-size:14px}
+.ttl small{display:block;color:var(--sub);font-size:11px;margin-top:3px}
+.pill{display:block;margin:3px auto;width:52px;text-align:center;border:1px solid var(--red);color:var(--red);border-radius:12px;font-size:11px;padding:3px 0;background:#fff}
+.pill.fill{background:var(--red);color:#fff;cursor:pointer}
+.pill.no{color:var(--red)}
+tr.dis .ttl,tr.dis td.c{opacity:.75}
+.pc .hide{}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:10;padding:20px;overflow:auto}
+.mask.show{display:flex}
+.modal{background:#fff;padding:26px;width:100%;max-width:380px;text-align:center}
+.modal p{margin:0 0 20px;line-height:1.7}
+.modal button{border:1px solid #bbb;background:#fff;padding:8px 22px;cursor:pointer;margin:0 3px}
+.modal button.p{background:var(--red);border-color:var(--red);color:#fff}
+.cwrap{width:100%;max-width:560px}
+.cert{background:#fff;border:3px double #666;outline:1px solid #666;outline-offset:-10px;padding:34px 38px;font-family:"Batang","Malgun Gothic",serif;aspect-ratio:1/1.38;display:flex;flex-direction:column;position:relative}
+.cert .no{text-align:left;font-size:13px;font-weight:bold}
+.cert h1{text-align:center;font-size:44px;letter-spacing:22px;margin:22px 0 34px;padding-left:22px}
+.cert ul{list-style:none;margin:0;padding:0;font-size:16px;line-height:2}
+.cert li::before{content:"■ ";font-size:12px}
+.cert li b{display:inline-block;width:78px}
+.cert .msg{font-weight:bold;line-height:1.9;font-size:16px;margin:auto 0 28px}
+.cert .date{text-align:center;font-size:16px;margin-bottom:14px}
+.cert .iss{text-align:center;font-size:22px;letter-spacing:2px;position:relative}
+.cert .stamp{position:absolute;right:20px;bottom:-14px;width:54px;height:54px;border:3px solid #c0392b;color:#c0392b;font-size:11px;display:flex;align-items:center;justify-content:center;opacity:.8}
+.tip{color:#fff;font-size:12px;text-align:center;margin:10px 0}
+.mask.lt{background:rgba(0,0,0,.12)}
+.pop{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.2);padding:22px 24px;width:100%}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:bold;margin-bottom:18px}
+.x{border:0;background:none;font-size:22px;cursor:pointer;color:#222}
+.seg{display:flex;background:#eee;border-radius:16px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;padding:9px 0;font-size:12px;font-weight:bold;cursor:pointer;font-family:inherit}
+.seg button.on{background:#555;color:#fff}
+.pm{font-size:13px;color:#777;line-height:1.6;margin:0 0 14px}
+.hr{border:0;border-top:1px solid #ddd;margin:0}
+.rbtn{background:var(--red);color:#fff;border:0;border-radius:22px;padding:12px 44px;font-size:14px;font-weight:bold;cursor:pointer;font-family:inherit}
+.sec{font-weight:bold;font-size:14px;padding:10px 0;border-bottom:1px solid #777}
+.sec::before{content:"";display:inline-block;width:7px;height:7px;background:var(--red);margin-right:8px}
+.ir{display:flex;justify-content:space-between;gap:10px;padding:13px 2px;border-bottom:1px solid #e5e5e5;font-size:13px;color:#666}
+.win{width:100%;max-width:700px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.wt{background:#fddcc8;padding:8px 14px;font-size:12px;display:flex}
+.wu{background:#f3f3f3;padding:8px 14px;font-size:12px;border-bottom:1px solid #ccc}
+.wb{position:relative;height:640px;overflow:auto;background:#e9e9e9;padding:16px}
+.al{position:absolute;inset:0;background:rgba(80,80,80,.85);display:none;align-items:flex-start;justify-content:flex-start}
+.albox{background:#fff7f2;border-radius:14px;margin:14px;padding:18px;max-width:440px;font-size:12px;line-height:1.7}
+.altx{max-height:230px;overflow:auto;margin-bottom:12px}
+.brbtn{background:#7b3f12;color:#fff;border:3px solid #d9a77a;border-radius:20px;padding:9px 26px;cursor:pointer;font-family:inherit}
+.pd{position:absolute;inset:0;background:#e9e9e9;display:none}
+.pdl{width:36%;padding:10px;background:#dcdcdc;height:100%}
+.pv{background:#fff;height:240px;border:1px solid #ccc}
+.pdr{position:absolute;left:36%;right:0;top:0;bottom:0;background:#fff;padding:20px;display:flex;flex-direction:column;font-size:12px}
+.pr{display:flex;align-items:center;margin-bottom:14px}.pr label{width:80px;color:#333}
+.sl{flex:1;border:1px solid #bbb;border-radius:20px;padding:7px 12px;color:#333}
+.pb{background:#1a73e8;color:#fff;border:0;border-radius:20px;padding:9px 22px;margin-left:8px;cursor:pointer;font-family:inherit}
+.pb.o{background:#fff;color:#1a73e8;border:1px solid #ccc}
+.cen{background:#fff;border:5px solid #b5b3a4;border-radius:28px;padding:30px 36px;min-height:640px;color:#222}
+.cen h1{font-family:sans-serif;font-size:32px;text-align:center;margin:70px 0 60px}
+.er{display:flex;font-family:sans-serif;font-size:15px;margin:0 0 14px 24px}.er b{width:80px}
+.emsg{text-align:center;font-family:sans-serif;font-size:20px;line-height:1.5;color:#444;margin:90px 0 50px}
+.edate{text-align:center;font-weight:bold;font-family:sans-serif;margin-bottom:24px}
+.opt{display:block;padding:12px 14px;border:1px solid #ddd;margin-bottom:8px;cursor:pointer;font-size:14px}
+.ebtn{border:1px solid #bbb;background:#fff;font-size:12px;padding:5px 10px;cursor:pointer;font-family:inherit}
+.hint{margin:14px 0;font-size:11px;color:#777;line-height:1.7;background:#fff;border:1px dashed #ccc;padding:10px 12px}
+.hd{background:#fff}.hdin{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 0 4px}
+.logo{color:#e60012;font-size:38px;font-weight:bold;letter-spacing:-2px}
+.hdr{display:flex;gap:10px;font-size:11px;color:#555;align-items:center}.hb{border-radius:16px;padding:7px 12px;background:#f3f3f3}.hb.red{background:#fff;border:1px solid #e60012;color:#e60012}.hb.sr{width:240px;color:#aaa;border:1px solid #ddd;background:#fff}
+.gnb{font-weight:bold;font-size:15px}.gnb{justify-content:flex-start;padding-left:calc((100% - 1200px)/2)}
+#wrap .ttl b{font-size:17px}#wrap h2{font-size:26px}
+.phone{width:100%;max-width:420px;margin:20px auto;background:#fff;border:1px solid #ddd}
+.mh{background:#e60012;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;font-size:18px}
+.mb{padding:20px 20px 30px}.mper{text-align:center;margin:12px 0}.mper select{font-size:22px;font-weight:bold;border:0;background:none;font-family:inherit}
+.mf{display:flex;gap:14px;font-size:14px;margin-bottom:8px}.mf label{display:flex;align-items:center;gap:4px}
+.mn{font-size:10px;color:#888;margin:4px 0}
+.mth{display:flex;justify-content:space-between;border-top:2px solid #333;border-bottom:1px solid #aaa;margin-top:12px;padding:12px 6px;font-size:13px;color:#555}
+.mr{display:flex;gap:8px;padding:16px 4px;border-bottom:1px solid #ddd;align-items:flex-start}.mr.dis{opacity:.8}
+.mr .mi{flex:1}.mr b{display:block;font-weight:normal;font-size:15px;margin:6px 0 8px}.mr small{display:block;color:#777;font-size:12px;line-height:1.7}
+.mr .mp{width:62px}
+.em{display:flex;max-width:1500px;margin:0 auto;background:#fff;min-height:620px}
+.en{width:200px;background:#6b6b6b;color:#fff;font-size:13px;flex:none}
+.en div{padding:11px 18px}.en .el{background:#e60012;font-weight:bold;padding:16px 18px;font-size:15px}
+.en .g{background:#7a7a7a;color:#eee}.en .s{padding-left:38px;color:#ddd;font-size:12px;background:#666}.en .s.on{color:#fff;font-weight:bold}
+.ec{flex:1;min-width:0}.et{display:flex;align-items:center;gap:8px;padding:12px 24px;background:#f4f4f4;font-size:16px}
+.eb{border:1px solid #bbb;background:#fff;padding:6px 12px;font-size:12px;cursor:pointer;font-family:inherit}.eb.blue{background:#1a5fbf;color:#fff;border-color:#1a5fbf}.eb.gr{background:#555;color:#fff}.eb.dk{background:#444;color:#fff}.eb.or{color:#e8693c;border-color:#e8693c}
+.tabs2{margin-bottom:14px;font-size:15px;color:#999}.tabs2 b{color:#222;border-bottom:2px solid #222;padding-bottom:3px}
+.sbox{background:#f6f6f6;padding:16px 24px;font-size:13px;line-height:2.4;margin-bottom:20px}.sbox i{display:inline-block;min-width:80px;height:22px;border:1px solid #ccc;background:#fff;vertical-align:middle;padding:0 6px;font-style:normal;line-height:20px;font-size:11px}
+.sec2{font-size:18px;font-weight:bold;margin:12px 0 10px}
+.tb2{display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:8px;flex-wrap:wrap}.tb2 i{border:1px solid #bbb;padding:3px 8px;font-style:normal}
+.lk{margin-left:auto;display:flex;align-items:center;gap:6px;color:#3a7bd5;font-size:12px;flex-wrap:wrap}
+.ec-new{outline:2px solid var(--red);outline-offset:3px;color:var(--red);border-color:var(--red);margin-right:6px}
+.et2 th{font-size:11px;padding:10px 4px;border-top:1px solid #aaa}.et2 td{font-size:12px;padding:12px 4px}
+body.mob .mask{padding:10px;align-items:center}
+body.mob .pop{max-width:340px!important;padding:18px 16px;border-radius:14px}
+body.mob .ph{font-size:17px;margin-bottom:12px}
+body.mob .pm{font-size:12px}
+body.mob .sec{font-size:13px}
+body.mob .ir{font-size:12px;padding:10px 0}
+body.mob .rbtn{padding:11px 36px;font-size:13px}
+body.mob .seg button{font-size:11px}
+body.mob .win{max-width:360px}
+body.mob .wb{height:70vh;padding:8px}
+body.mob .cert{padding:20px 16px;aspect-ratio:auto;min-height:480px}
+body.mob .cert h1{margin:14px 0 20px;padding-left:0}
+body.mob .cert ul{font-size:13px}
+body.mob .cert li b{}
+body.mob .cert .msg{font-size:12px!important;margin:30px 0 18px}
+body.mob .cert .date{font-size:13px}
+body.mob .cert .iss{font-size:15px!important}
+body.mob .cert .stamp{width:38px;height:38px;right:0;font-size:10px}
+/* 온라인 과정만 운영: 과정 구분 필터 미노출(코드는 유지) */
+.filter label{display:none}
+.mf{display:none}
+</style>
+</head>
+<body>
+<div class="top">
+  <b>공무원연금공단 배움나래</b> 통합수료증 프로토타입 · 연수원 FRONT-SCR-003 교육이력 / 에듀매니저 ADMIN-SCR-001
+  <div class="r">
+    <button id="sPC" class="on" onclick="screen('pc')">연수원 PC</button>
+    <button id="sMO" onclick="screen('mo')">연수원 모바일</button>
+    <button id="sEdu" onclick="screen('edu')">에듀매니저 (추후 개발)</button>
+    <button onclick="sel.clear();render()">초기화</button>
+  </div>
+</div>
+
+<!-- 연수원 PC -->
+<div id="pcScreen">
+  <div class="hd"><div class="hdin"><span class="logo">hunet</span><div class="hdr"><span class="hb">🔒 로그아웃</span><span class="hb">👤 내정보</span><span class="hb red">이 달의 과정리스트</span><span class="hb sr">검색어를 입력하세요 🔍</span></div></div></div>
+  <div class="gnb" id="gnb"><span>온라인과정</span><span>도서학습</span><span>마이크로러닝</span><span>사내집합교육</span><span>외부교육</span><span>커뮤니티</span><span>부가기능</span><b>나의 강의실</b><span>상담실</span></div>
+  <div class="wrap pc" id="wrap">
+    <aside class="side"><h3>나의 강의실</h3><div>학습자 대시보드 ›</div><div>학습현황 ›</div><div class="cur">교육이력 ⌄</div><small class="on">온라인 교육이력</small><small>마이크로러닝 교육이력</small><div>마이크로러닝 ›</div><div>스크랩 ›</div><div>교재배송현황 ›</div><div>마일리지 ›</div><div>학점관리 ›</div><div>팀장권한 ›</div><div>IDP ›</div><div>IDP 승인 ›</div><div>온라인 필수교육 ›</div><div>마이크로러닝 필수교육 ›</div></aside>
+    <div class="box">
+      <h2>온라인 교육이력</h2>
+      <div class="period"><select id="perPc" onchange="setY(this.value)"><option value="2025">2025-02~2025-12 &#8964;</option><option value="2024">2024-02~2024-12 &#8964;</option></select></div>
+      <div class="issue-row"><button class="btn-issue" onclick="issue()">통합수료증 발급</button></div>
+      <div class="filter">
+        <label><input class="cb" type="checkbox" checked> 온라인</label>
+        <label><input class="cb" type="checkbox" checked> 오프라인</label>
+        <label><input class="cb" type="checkbox" checked> 러닝메이커</label>
+        <span class="note">※ 이전년도 교육의 수료 여부는 해당 기간으로 선택 후 확인 가능합니다.</span>
+      </div>
+      <table>
+        <thead><tr><th class="ck"></th><th>과정명</th><th>과정분류</th><th>학습현황</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+    </div>
+    <div class="hint">
+      <b>확인 필요 (공단 회신 전)</b><br>
+      · 선택 개수 제한 / 오프라인 과정의 교육기간·이수시간 산출 기준<br>
+      · 소속·생년월일 출처, 발급번호(제 YYYY-호) 채번, 통합 종료일(해당 연도 12.31)의 연도 기준, 이수시간 소수점 처리<br>
+      · 영문 수료증: 소속 항목 미노출 허용 여부(현행 영문본은 소속 미노출), 이사장 영문 번역<br>
+      · [통합수료증 발급] 버튼 위치(PC/모바일) / 미선택 안내 문구<br>
+      · 모바일 현행 안내 "수료증 출력은 PC에서만 가능합니다"와 기획 범위(PC/MO 동일)의 불일치 확인
+    </div>
+  </div>
+</div>
+
+<!-- 연수원 모바일 -->
+<div id="moScreen" style="display:none">
+  <div class="phone">
+    <div class="mh"><span>←</span><b>온라인 교육이력</b><span>🔍&nbsp;&nbsp;☰</span></div>
+    <div class="mb">
+      <div class="mper"><select id="perMo" onchange="setY(this.value)"><option value="2025">2025-02~2025-12</option><option value="2024">2024-02~2024-12</option></select></div>
+      <div style="display:flex;justify-content:flex-end;margin:4px 0 12px"><button class="btn-issue" style="padding:10px 18px;font-size:13px" onclick="issue()">통합수료증 발급</button></div>
+      <div class="mf"><label><input class="cb" type="checkbox" checked> 온라인</label><label><input class="cb" type="checkbox" checked> 오프라인</label><label><input class="cb" type="checkbox" checked> 러닝메이커</label></div>
+      <div class="mn">※ 이전년도 교육의 수료 여부는 해당 기간으로 선택 후 확인 가능합니다.</div>
+      <div class="mn" style="color:var(--red)">※ 수료증 출력은 PC에서만 가능합니다.</div>
+      <div class="mth"><span>과정명</span><span>학습현황</span></div>
+      <div id="mtb"></div>
+    </div>
+  </div>
+  <div class="hint" style="max-width:420px;margin:14px auto">모바일 하단 안내(수료증 출력은 PC에서만 가능)는 현행 캡쳐 그대로입니다. 통합수료증 버튼 위치는 공단 확인 전의 임시 배치입니다.</div>
+</div>
+
+<!-- 에듀매니저 -->
+<div id="eduScreen" style="display:none">
+  <div class="em">
+    <nav class="en">
+      <div class="el">▣ 교육운영관리시스템</div>
+      <div>⌂ 메인</div><div>☰ 전체메뉴</div>
+      <div class="g">수강생 ⌄</div><div class="g">학습설정 ⌄</div><div class="g">온라인과정 ⌃</div>
+      <div class="s">수강신청</div><div class="s on">학습수료현황</div><div class="s">수강신청기간</div><div class="s">필수과정관리</div><div class="s">필수달성현황</div><div class="s">위탁계약서</div><div class="s">환급서류</div><div class="s">과정리스트</div>
+      <div class="g">오프라인과정 ⌄</div><div class="g">마이크로러닝 ⌄</div><div class="g">지식 컨텐츠 ⌄</div><div class="g">외부교육 ⌄</div><div class="g">러닝메이커 ⌄</div><div class="g">부가기능 ⌄</div><div class="g">시설관리 ⌄</div><div class="g">학점관리 ⌄</div><div class="g">사이트설정 ⌄</div><div class="g">게시글관리 ⌄</div>
+    </nav>
+    <div class="ec">
+      <div class="et"><b>학습수료현황</b><span style="margin-left:auto;font-size:13px">UX레벨업 (개발용) (21320)</span><button class="eb blue">매뉴얼</button><button class="eb gr">기업변경 ⇄</button><button class="eb">로그아웃</button></div>
+      <div style="padding:20px 24px">
+        <div class="tabs2"><b>개인별 학습현황</b> <span>| 과정별 학습현황 | 학습현황 간소화(내부)</span></div>
+        <div class="sbox">
+          <div>기간검색 &nbsp;◉ 학습기간 ○ 학습시작일 ○ 년도/기수 <i>2026-06-01</i> ~ <i>2026-11-26</i></div>
+          <div>대상검색 &nbsp;◉ 아이디 ○ 이름 ○ 부서명 ○ 사번 <i style="width:200px"></i></div>
+          <div>과정명 &nbsp;<i style="width:400px"></i></div>
+          <div>검색조건 &nbsp;계열사 <i>--- 전체 ---</i> &nbsp; 수료여부 <i>전체</i> <button class="eb dk">검색</button> <button class="eb">대용량 엑셀 다운로드</button></div>
+        </div>
+        <div class="sec2">학습중인 과정 수료 현황</div>
+        <div class="tb2">
+          <span>선택한 수강생에게</span>
+          <button class="eb or">메일보내기</button><button class="eb or">SMS보내기</button><i>20개씩 보기 ⌄</i>
+          <span class="lk">
+            <button class="eb ec-new" id="eduBtn" onclick="eduIssue()">통합수료증 다운로드</button>
+            CSV 다운로드 &nbsp; 엑셀 다운로드 &nbsp; 대용량 엑셀 컬럼매핑 &nbsp; 학습기간 직접연장 &nbsp; 기간연장 다운로드
+          </span>
+        </div>
+        <table class="et2">
+          <thead><tr><th><input class="cb" type="checkbox" onchange="eduAll(this)"></th><th>번호</th><th>이름<br>(아이디)</th><th>계열사</th><th>부서<br>(직위)</th><th>교육유형</th><th>과정명<br>(과목명)</th><th>학습기간</th><th>진도율</th><th>수료<br>여부</th><th>필수/<br>선택</th></tr></thead>
+          <tbody id="eb"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="hint" style="max-width:1200px;margin:14px auto">
+    <b>확인 필요</b> · 에듀매니저 통합수료증은 1/1 오픈 범위에서 제외(추후 개발)이며, 버튼 위치(빨간 점선)는 공단 크로스체크 전입니다.<br>
+    · 선택 단위(동일 수강생의 여러 과정만 허용할지), 다운로드 형태(파일/인쇄), 개발 시점은 미확정입니다. 아래 동작은 임시로 동일 수강생 과정만 허용한 예시입니다.
+  </div>
+</div>
+
+<!-- 에듀매니저용 시스템 얼랏(브라우저 기본 대화상자 형태) -->
+<div class="mask" id="mSys" style="background:rgba(0,0,0,.25);align-items:flex-start;padding-top:40px"><div style="background:#fff;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,.35);padding:20px 22px;width:100%;max-width:420px;font-size:13px;color:#222"><div style="margin-bottom:10px;font-size:14px">edumanager.hunet.co.kr 내용:</div><div id="sysMsg" style="white-space:pre-line;line-height:1.7;margin-bottom:16px"></div><div style="text-align:right"><button id="sysNo" class="ebtn" style="padding:7px 18px;border-radius:16px;margin-right:6px" onclick="sysClose(false)">취소</button><button class="ebtn" style="padding:7px 22px;border-radius:16px;background:#1a73e8;color:#fff;border-color:#1a73e8" onclick="sysClose(true)">확인</button></div></div></div>
+<div class="mask" id="mAlert"><div class="modal"><p>발급할 과정을 선택해 주세요.<br><small style="color:#999">(문구 확인 필요)</small></p><button class="p" onclick="hide('mAlert')">확인</button></div></div>
+
+<!-- 1단계: 수료증 선택 (현행과 동일: 국문/영문 토글) -->
+<div class="mask lt" id="mLang"><div class="pop" style="max-width:380px">
+  <div class="ph">수료증 선택<button class="x" onclick="hide('mLang')">✕</button></div>
+  <div class="seg"><button id="sgKo" class="on" onclick="setLang('ko')">국문 수료증</button><button id="sgEn" onclick="setLang('en')">영문 수료증</button></div>
+  <p class="pm" style="text-align:center;margin:22px 0">아래 확인 버튼을 클릭해주세요.</p>
+  <hr class="hr">
+  <div style="text-align:center;margin:18px 0 6px"><button class="rbtn" onclick="langNext()">확인</button></div>
+  <div style="font-size:11px;color:#aaa;text-align:center;margin-top:10px">영문 수료증 제공 여부·양식은 공단 확인 필요</div>
+</div></div>
+
+<!-- 개별 수료증: 현행 수료과정/수료과목 선택 팝업 (과목이 있는 과정) -->
+<div class="mask lt" id="mSub"><div class="pop" style="max-width:480px"><div class="ph">수료증<button class="x" onclick="hide('mSub')">✕</button></div><p class="pm">본 과정은 수료하신 과목별로 수료증을 확인할 수 있습니다. 수료증 확인이 필요한 과정(과목)을 선택해주세요.</p><div class="sec">수료과정</div><div class="ir"><span id="subCourse"></span><button class="ebtn" style="padding:6px 22px" onclick="subOpen()">수료증</button></div><div class="sec" style="margin-top:14px">수료과목</div><div id="subList"></div></div></div>
+
+<!-- 2단계: 현행 과목별 선택 팝업 대신 선택한 과정·학습기간 안내 -->
+<div class="mask lt" id="mInfo"><div class="pop" style="max-width:520px">
+  <div class="ph">수료증<button class="x" onclick="hide('mInfo')">✕</button></div>
+  <p class="pm" id="infoMsg"></p>
+  <div class="sec">선택 과정</div>
+  <div id="infoList"></div>
+  <div class="sec" style="margin-top:14px">수료증 표기</div>
+  <div id="infoSum"></div>
+  <div style="text-align:center;margin:20px 0 4px"><button class="rbtn" onclick="infoNext()">확인</button></div>
+</div></div>
+
+<!-- 3단계: 새 Chrome 창 (/Classroom/DiplomaDoWork) → 인쇄 안내 alert → 인쇄창 -->
+<div class="mask" id="mCert"><div class="win">
+  <div class="wt"><span>수료증 미리보기</span><span style="margin-left:auto;letter-spacing:14px">–▢<span onclick="closeWin()" style="cursor:pointer">✕</span></span></div>
+  
+  <div class="wb">
+    <div class="cert">
+      <div class="no" id="tNo"></div>
+      <h1 id="tTitle"></h1>
+      <ul>
+        <li><b id="tAff"></b> : <span id="cAff"></span></li>
+        <li><b id="tName"></b> : <span id="cNm"></span></li>
+        <li><b id="tBirth"></b> : <span id="cBirth" style="font-family:sans-serif;font-size:14px">YYYY.MM.DD</span></li>
+        <li id="rowCourse"><b id="tCrsL"></b> : <span id="cCrs"></span></li>
+        <li><b id="tPerL"></b> : <span id="cPer" style="font-family:sans-serif;font-size:14px"></span></li>
+        <li><b id="tHrL"></b> : <span id="cHr" style="font-family:sans-serif;font-size:14px"></span></li>
+      </ul>
+      <div class="msg" id="tMsg"></div>
+      <div class="date" id="cDate"></div>
+      <div class="iss"><span id="tIss"></span><span class="stamp">직인</span></div>
+    </div>
+    <div id="pAlert" class="al"><div class="albox">
+      <div style="font-size:14px;margin-bottom:8px">allnew.hunet.co.kr 내용:</div>
+      <div class="altx">… 상단과 하단을 각각 18mm로 해서 출력하시기 바랍니다.<br><br>또한 인쇄 시 배경 및 직인이 출력되지 않는 경우엔 하단 항목 체크 부탁드립니다.<br>* 크롬 : 인쇄 &gt; 설정 더보기 &gt; 배경 그래픽<br>* 인터넷 익스플로러 : 파일 &gt; 페이지설정 &gt; 배경색 및 이미지 인쇄<br><br>[CTRL] + [P]를 누르시면 인쇄하실 수 있습니다.</div>
+      <div style="text-align:right"><button class="brbtn" onclick="printOpen()">확인</button></div>
+    </div></div>
+    <div id="pDlg" class="pd">
+      <div class="pdl"><div class="pv"><div style="font-size:11px;letter-spacing:4px;margin-top:20px;text-align:center">수 료 증</div></div></div>
+      <div class="pdr">
+        <div style="display:flex;justify-content:space-between;font-size:18px;margin-bottom:14px"><span>인쇄</span><span style="font-size:12px;color:#555">용지 1장</span></div>
+        <div class="pr"><label>대상</label><div class="sl">휴넷 Anywhere ▾</div></div>
+        <div class="pr"><label>페이지</label><div class="sl">전체 ▾</div></div>
+        <div class="pr"><label>매수</label><div class="sl" style="width:70px">1</div></div>
+        <div class="pr"><label>레이아웃</label><div class="sl">세로 모드 ▾</div></div>
+        <div class="pr"><label>컬러</label><div class="sl">컬러 ▾</div></div>
+        <div style="margin-top:auto;text-align:right"><button class="pb" onclick="closeWin()">인쇄</button><button class="pb o" onclick="closeWin()">취소</button></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script>
+const D=[
+ {y:2025,k:'온라인',n:'1타 강사에게 배우는 금융상품에 대한 이해',s:'2025-02-01',e:'2025-02-28',c:'인문교양',h:8,done:true,cert:true},
+ {y:2025,k:'오프라인',n:'20241114 테스트',s:'2025-02-13',e:'2025-02-15',p:'휴넷',c:'',h:6,done:false,cert:false},
+ {y:2025,k:'오프라인',n:'진실한 리더가 되기 위한 참교육 Step 1.',s:'2025-03-18',e:'2025-03-19',p:'휴넷 캠퍼스 구로',c:'리더십',h:12,done:false,cert:false},
+ {y:2025,k:'온라인',n:'DEI가 있는 조직에는 혁신이 있다!',s:'2025-04-01',e:'2025-10-15',c:'외국어',h:10,done:true,cert:true},
+ {y:2025,k:'오프라인',n:'공직자 소통 워크숍 (LMS 수료증 생성 건)',s:'2025-06-10',e:'2025-06-10',p:'공단 본부',c:'직무',h:4,done:true,cert:true},
+ {y:2024,k:'온라인',n:'연금제도 이해와 실무',s:'2024-03-04',e:'2024-03-29',c:'직무',h:16,done:true,cert:true}
+];
+let sel=new Set();
+let Y=2025;
+const per=()=>Y;
+function setY(v){Y=+v;perPc.value=v;perMo.value=v;render()}
+const rows=()=>D.map((d,i)=>({...d,i})).filter(d=>d.y===per());
+const ok=d=>d.done&&d.cert&&d.k==='온라인';
+function render(){
+  sel=new Set([...sel].filter(i=>D[i].y===per()));
+  const pills=d=>`<span class="pill ${d.done?'':'no'}">${d.done?'수료':'미수료'}</span>${d.done&&d.cert?`<span class="pill fill" onclick="single(${d.i})">수료증</span>`:''}`;
+  tb.innerHTML=rows().map(d=>`
+  <tr class="${ok(d)?'':'dis'}">
+   <td class="ck"><input class="cb" type="checkbox" ${ok(d)?'':'disabled'} ${sel.has(d.i)?'checked':''} onchange="pick(${d.i},this.checked)"></td>
+   <td><div class="ttl"><span class="badge ${d.k==='온라인'?'on':'off'}">${d.k}</span><div><b>${d.n}</b>
+     <small>• 학습기간 : ${d.s} ~ ${d.e}</small>${d.p?`<small>• 교육장소 : ${d.p}</small>`:''}</div></div></td>
+   <td class="c">${d.c}</td><td>${pills(d)}</td></tr>`).join('');
+  mtb.innerHTML=rows().map(d=>`
+  <div class="mr ${ok(d)?'':'dis'}">
+   <input class="cb" type="checkbox" style="margin-top:6px" ${ok(d)?'':'disabled'} ${sel.has(d.i)?'checked':''} onchange="pick(${d.i},this.checked)">
+   <div class="mi"><span class="badge ${d.k==='온라인'?'on':'off'}">${d.k}</span><b>${d.n}</b>
+    <small>• 과정분류 : ${d.c||'-'}</small><small>• 학습기간 : ${d.s} ~ ${d.e}</small>${d.p?`<small>• 교육장소 : ${d.p}</small>`:''}</div>
+   <div class="mp">${pills(d)}</div></div>`).join('');
+}
+function pick(i,c){c?sel.add(i):sel.delete(i);render()}
+function calc(){
+  const ds=[...sel].map(i=>D[i]);
+  const st=ds.map(d=>d.s).sort()[0];
+  const f=s=>s.replaceAll('-','.');
+  return {per:`${f(st)} ~ ${f(st.slice(0,4)+'-12-31')}`,hr:ds.reduce((a,d)=>a+d.h,0)};
+}
+let cur=[];
+function issue(){
+  eduMode=false;
+  if(!sel.size){show('mAlert');return}
+  startFlow([...sel].map(i=>D[i]));
+}
+// 공통 흐름: 수료증 선택(국문/영문) → 선택 과정·학습기간 안내 → 새 창(인쇄 안내 → 인쇄)
+let lang='ko';
+let flowType='multi';
+// 국문 수료증만 사용 예정: 국문/영문 선택 팝업은 미노출(삭제하지 않음). 다시 노출하려면 SHOW_LANG=true
+const SHOW_LANG=false;
+function startFlow(rows,t){cur=rows;flowType=t||'multi';setLang('ko');if(SHOW_LANG)show('mLang');else langNext()}
+function single(i){const d={...D[i],subs:['과목 1','과목 2']};startFlow([d],'single')}
+function setLang(l){lang=l;sgKo.classList.toggle('on',l==='ko');sgEn.classList.toggle('on',l==='en')}
+function langNext(){
+  infoMsg.textContent='선택하신 '+cur.length+'개 과정을 통합 수료증 1장으로 발급합니다. 아래 과정과 학습기간을 확인해주세요.';
+  hide('mLang');
+  if(flowType==='single'){subList.innerHTML=cur[0].subs.map(n=>'<div class="ir"><span>'+n+'</span><button class="ebtn" style="padding:6px 22px" onclick="subOpen()">수료증</button></div>').join('');subCourse.textContent=cur[0].n;show('mSub');return}
+  const st=cur.map(d=>d.s).sort()[0],f=x=>x.replaceAll('-','.');
+  infoList.innerHTML=cur.map(d=>`<div class="ir"><span>${d.n}</span><span style="white-space:nowrap">${d.s}${d.e?' ~ '+d.e:' ~'}</span></div>`).join('');
+  infoSum.innerHTML=`<div class="ir"><span>교육기간</span><span>${f(st)} ~ ${f(st.slice(0,4)+'-12-31')}</span></div><div class="ir"><span>이수시간</span><span>${cur.reduce((a,d)=>a+d.h,0)}시간</span></div>`;
+  show('mInfo');
+}
+function subOpen(){hide('mSub');openCert()}
+function infoNext(){hide('mInfo');openCert()}
+function openCert(){
+  const en=lang==='en',single=flowType==='single';
+  const f=x=>x.replaceAll('-','.');
+  const st=cur.map(d=>d.s).sort()[0],ed=single?cur.map(d=>d.e||d.s).sort().pop():st.slice(0,4)+'-12-31';
+  const per=`${f(st)} ~ ${f(ed)}`,hr=cur.reduce((a,d)=>a+d.h,0);
+  const y=new Date().getFullYear();
+  const K={no:'[발급번호 제 HU-'+y+'-XXXXXXXX 호]',t:'수료증',a:'소　속',n:'성　명',b:'생년월일',c:'교육과정',p:'교육기간',h:'이수시간',
+    m:'위 사람은 공무원연금공단이 주관한 소정의 교육과정을<br>이수하였으므로 이 수료증을 수여합니다.',i:'공무원연금공단　이사장',
+    aff:'기획조정부',nm:'홍길동',bd:'1985.01.01',hu:hr+'시간',d:single?'YYYY년 MM월 DD일':(new Date().getFullYear()+'년 '+(new Date().getMonth()+1)+'월 '+new Date().getDate()+'일')};
+  const E={no:'[No. HU-'+y+'-XXXXXXXX]',t:'Certificate of Completion',a:'Affiliation',n:'Name',b:'Date of Birth',c:'Course',p:'Period',h:'Hours',
+    m:'This is to certify that the above-named person has completed<br>the education course hosted by the Government Employees Pension Service.',i:'President, Government Employees Pension Service',
+    aff:'Planning & Coordination Dept.',nm:'Gil Dong Hong',bd:'1985.01.01',hu:hr+' hours',d:'YYYY.MM.DD'};
+  const L=en?E:K;
+  tNo.textContent=L.no;tTitle.textContent=L.t;tAff.textContent=L.a;tName.textContent=L.n;tBirth.textContent=L.b;tCrsL.textContent=L.c;tPerL.textContent=L.p;tHrL.textContent=L.h;
+  document.querySelectorAll('.cert li b').forEach(b=>b.style.width=document.body.classList.contains('mob')?(en?'96px':'64px'):(en?'130px':'78px'));
+  cAff.textContent=L.aff;cNm.textContent=L.nm;cBirth.textContent=L.bd;
+  rowCourse.style.display=single?'':'none';cCrs.textContent=single?cur[0].n:'';
+  tMsg.innerHTML=L.m;tIss.textContent=L.i;cPer.textContent=per;cHr.textContent=L.hu;cDate.textContent=L.d;
+  const mb=document.body.classList.contains('mob');tTitle.style.letterSpacing=en?'1px':(mb?'10px':'22px');tTitle.style.fontSize=en?(mb?'20px':'30px'):(mb?'28px':'44px');tMsg.style.fontSize=en?'13px':'16px';tIss.style.fontSize=en?'16px':'22px';
+  document.querySelector('.wb').scrollTop=0;show('mCert');
+}
+function printOpen(){pAlert.style.display='none';pDlg.style.display='block'}
+function closeWin(){pAlert.style.display='none';pDlg.style.display='none';hide('mCert')}
+function show(id){document.getElementById(id).classList.add('show')}
+function hide(id){document.getElementById(id).classList.remove('show')}
+function screen(v){
+  document.body.classList.toggle('mob',v==='mo');
+  pcScreen.style.display=v==='pc'?'':'none';moScreen.style.display=v==='mo'?'':'none';eduScreen.style.display=v==='edu'?'':'none';
+  sPC.classList.toggle('on',v==='pc');sMO.classList.toggle('on',v==='mo');sEdu.classList.toggle('on',v==='edu');
+}
+render();
+
+// 에듀매니저 (추후 개발) 샘플
+const E=[
+ {u:'홍길동(hong01)',dp:'기획조정부(5급)',n:'1타 강사에게 배우는 금융상품에 대한 이해',s:'2025-02-01',e:'2025-02-28',h:8},
+ {u:'홍길동(hong01)',dp:'기획조정부(5급)',n:'DEI가 있는 조직에는 혁신이 있다!',s:'2025-04-01',e:'2025-10-15',h:10},
+ {u:'홍길동(hong01)',dp:'기획조정부(5급)',n:'공직자 소통 워크숍',s:'2025-06-10',e:'2025-06-10',h:4},
+ {u:'김철수(kim02)',dp:'연금급여부(6급)',n:'연금제도 이해와 실무',s:'2025-03-04',e:'2025-03-29',h:16}
+];
+let es=new Set();
+function eRender(){
+  eb.innerHTML=E.map((d,i)=>`<tr><td class="ck"><input class="cb" type="checkbox" ${es.has(i)?'checked':''} onchange="eduPick(${i},this.checked)"></td>
+   <td class="c">${E.length-i}</td><td class="c">${d.u}</td><td class="c">UX레벨업</td><td class="c">${d.dp}</td><td class="c">온라인</td><td>${d.n}</td><td class="c">${d.s}<br>~ ${d.e}</td><td class="c">100%</td><td class="c">수료</td><td class="c">선택</td></tr>`).join('');
+}
+function eduPick(i,c){c?es.add(i):es.delete(i)}
+function eduAll(c){E.forEach((_,i)=>c.checked?es.add(i):es.delete(i));eRender()}
+function eduIssue(){
+  if(!es.size){sysAlert('선택된 항목이 없습니다.');return}
+  const rows=[...es].map(i=>E[i]);
+  if(new Set(rows.map(r=>r.u)).size>1){sysAlert('동일 수강생의 과정만 선택할 수 있습니다.');return}
+  eduMode=true;startFlow(rows);
+}
+let sysCb=null;
+function sysAlert(t,cb){sysMsg.textContent=t;sysNo.style.display='none';sysCb=cb||null;show('mSys')}
+function sysConfirm(t,cb){sysMsg.textContent=t;sysNo.style.display='';sysCb=cb||null;show('mSys')}
+function sysClose(ok){hide('mSys');const c=sysCb;sysCb=null;if(ok&&c)c()}
+let eduMode=false;
+eRender();
+</script>
+</body>
+</html>
