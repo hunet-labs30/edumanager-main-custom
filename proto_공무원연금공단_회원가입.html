@@ -39,6 +39,7 @@ input.w120{width:120px}input.w60{width:60px}input.w260{width:260px}input.w200{wi
 .rd{display:flex;align-items:center;gap:6px;margin-right:14px;font-size:12px;cursor:pointer}
 .rd input{accent-color:var(--red);width:16px;height:16px}
 .btn{border:1px solid #bbb;background:#fff;border-radius:4px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+.btn.auth:disabled{background:#eee;border-color:#ccc;color:#888;cursor:default}
 .btn.auth{background:#fff;border:1px solid var(--red);color:var(--red);font-weight:bold;border-radius:18px;padding:8px 18px}
 .note{font-size:11px;color:var(--red);line-height:1.6;display:block;width:100%}
 .act{display:flex;justify-content:center;gap:10px;margin-top:30px}
@@ -106,7 +107,7 @@ body.mob .act{flex-direction:column;align-items:stretch}
         <span class="note" style="color:#333">※ 공무원연금공단 연금복지포털 ID를 입력해 주세요.<br>※ 연금복지포털 ID를 분실하신 경우 <a href="javascript:void(0)" onclick="idFind()" style="color:var(--red)">[ID 확인하기]</a>를 클릭해 주세요.</span>
       </div>
     </div>
-    <div class="row cus"><label class="t">공무원 인증<i>*</i></label><div class="fld"><button class="btn auth" onclick="auth()">인증하기</button></div></div>
+    <div class="row cus"><label class="t">공무원 인증<i>*</i></label><div class="fld"><button class="btn auth" id="authBtn" onclick="auth()">인증하기</button></div></div>
     <div class="row"><label class="t">비밀번호<i>*</i></label><div class="fld"><input type="password" id="pw" class="w200"></div></div>
     <div class="row"><label class="t">비밀번호 확인<i>*</i></label><div class="fld"><input type="password" id="pw2" class="w200" oninput="pwErr.style.display='none'"><div id="pwErr" style="display:none;color:#d32f2f;font-size:11px;margin-top:4px">비밀번호를 다시 입력해 주세요.</div></div></div>
     <div class="row cus"><label class="t">재직여부<i>*</i></label><div class="fld"><label class="rd"><input type="radio" name="job">재직</label><label class="rd"><input type="radio" name="job">퇴직</label></div></div>
@@ -138,7 +139,7 @@ function auth(){
   if(!uid){al('아이디를 입력해주세요.');return}
   // 호출 파라미터: 이름 + 아이디 + 구분코드 (암호화 후 공단 API 호출)
   const r=$('resp').value;
-  if(r==='Y'){authed=true;$('nm').readOnly=true;$('uid').readOnly=true;al('공무원 인증이 완료되었습니다.');return}
+  if(r==='Y'){authed=true;$('nm').readOnly=true;$('uid').readOnly=true;$('authBtn').textContent='인증완료';$('authBtn').disabled=true;al('공무원 인증이 완료되었습니다.');return}
   authed=false;
   al('일치하는 정보가 없습니다. 이름과 아이디를 다시 확인해주세요.');
 }
@@ -152,7 +153,7 @@ function join(){
   if(!$('em').value.trim()){al('이메일을 입력해 주세요. 수강관련 정보, 비밀번호 찾기, 학습 독려를 위해 필요한 정보이니 정확히 입력해주세요.');return}
   al('회원가입이 완료되었습니다. 정보 확인을 위해 다시 한번 로그인을 해주세요')
 }
-function resetAll(){authed=false;$('nm').readOnly=false;$('uid').readOnly=false;document.querySelectorAll('input[type=text],input[type=email],input[type=password]').forEach(i=>i.value='');document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelector('input[name=kind]').checked=true;$('mAlert').classList.remove('show');$('pwErr').style.display='none'}
+function resetAll(){authed=false;$('authBtn').textContent='인증하기';$('authBtn').disabled=false;$('nm').readOnly=false;$('uid').readOnly=false;document.querySelectorAll('input[type=text],input[type=email],input[type=password]').forEach(i=>i.value='');document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelector('input[name=kind]').checked=true;$('mAlert').classList.remove('show');$('pwErr').style.display='none'}
 </script>
 </body>
 </html>
