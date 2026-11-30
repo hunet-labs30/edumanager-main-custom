@@ -82,8 +82,6 @@ body.mob .act{flex-direction:column;align-items:stretch}
   <select id="resp">
     <option value="Y">응답값 Y (공무원 확인)</option>
     <option value="N">응답값 N (일치 정보 없음)</option>
-    <option value="3">응답코드 3 (데이터 없음)</option>
-    <option value="11">응답코드 11 (파라미터 누락)</option>
   </select>
   &nbsp;/ 상단 "커스텀 영역 표시"와 이 노란 영역은 실제 화면에 없는 데모용입니다.
 </div>
@@ -140,10 +138,9 @@ function auth(){
   if(!uid){al('아이디를 입력해주세요.');return}
   // 호출 파라미터: 이름 + 아이디 + 구분코드 (암호화 후 공단 API 호출)
   const r=$('resp').value;
-  if(r==='Y'){authed=true;$('nm').readOnly=true;$('uid').readOnly=true;al('확인이 완료되었습니다.');return}
+  if(r==='Y'){authed=true;$('nm').readOnly=true;$('uid').readOnly=true;al('공무원 인증이 완료되었습니다.');return}
   authed=false;
-  if(r==='N'){al('일치하는 정보가 없습니다.'+String.fromCharCode(10)+'입력하신 연금복지포털 ID를 확인해 주세요');return}
-  al('응답코드 '+r+' 안내 문구는 확정 후 정의합니다.');
+  al('일치하는 정보가 없습니다. 이름과 아이디를 다시 확인해주세요.');
 }
 function join(){
   if(!authed){al('공무원 인증을 진행해주세요.');return}
