@@ -132,16 +132,13 @@ let after=null;
 function al(t,cb){$('alHd').textContent=($('plat').value==='01'?'gepsretireedu.hunet.co.kr':'연금에듀 도메인(검토중)')+' 내용:';$('alMsg').textContent=t;after=cb||null;$('mAlert').classList.add('show')}
 function closeAl(){$('mAlert').classList.remove('show');const c=after;after=null;if(c)c()}
 function idFind(){window.open('https://cert.geps.or.kr/g_mypage/member/itgFindID.jsp','_blank')}
-function resetAuth(){if(authed){authed=false;$('authOk').style.display='none'}}
-$('nm').addEventListener('input',resetAuth);
-$('uid').addEventListener('input',resetAuth);
 function auth(){
   const uid=$('uid').value.trim(),nm=$('nm').value.trim();
   if(!nm){al('이름을 입력해주세요.');return}
   if(!uid){al('아이디를 입력해주세요.');return}
   // 호출 파라미터: 이름 + 아이디 + 구분코드 (암호화 후 공단 API 호출)
   const r=$('resp').value;
-  if(r==='Y'){authed=true;$('authOk').style.display='inline';al('공무원 인증이 완료되었습니다.');return}
+  if(r==='Y'){authed=true;$('authOk').style.display='inline';$('nm').readOnly=true;$('uid').readOnly=true;$('nm').style.background='#f1f1f1';$('uid').style.background='#f1f1f1';al('공무원 인증이 완료되었습니다.');return}
   authed=false;
   al('일치하는 정보가 없습니다. 이름과 아이디를 다시 확인해주세요.');
 }
@@ -155,7 +152,7 @@ function join(){
   if(!$('em').value.trim()){al('이메일을 입력해 주세요. 수강관련 정보, 비밀번호 찾기, 학습 독려를 위해 필요한 정보이니 정확히 입력해주세요.');return}
   al('회원가입이 완료되었습니다. 정보 확인을 위해 다시 한번 로그인을 해주세요')
 }
-function resetAll(){authed=false;$('authOk').style.display='none';$('nm').readOnly=false;$('uid').readOnly=false;document.querySelectorAll('input[type=text],input[type=email],input[type=password]').forEach(i=>i.value='');document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelector('input[name=kind]').checked=true;$('mAlert').classList.remove('show');$('pwErr').style.display='none'}
+function resetAll(){authed=false;$('authOk').style.display='none';$('nm').readOnly=false;$('uid').readOnly=false;$('nm').style.background='';$('uid').style.background='';document.querySelectorAll('input[type=text],input[type=email],input[type=password]').forEach(i=>i.value='');document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelector('input[name=kind]').checked=true;$('mAlert').classList.remove('show');$('pwErr').style.display='none'}
 </script>
 </body>
 </html>
