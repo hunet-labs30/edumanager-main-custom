@@ -131,7 +131,10 @@ function view(v){document.body.classList.toggle('mob',v==='mo');$('sPC').classLi
 let after=null;
 function al(t,cb){$('alHd').textContent=($('plat').value==='01'?'gepsretireedu.hunet.co.kr':'연금에듀 도메인(검토중)')+' 내용:';$('alMsg').textContent=t;after=cb||null;$('mAlert').classList.add('show')}
 function closeAl(){$('mAlert').classList.remove('show');const c=after;after=null;if(c)c()}
-function idFind(){al('공단 통합로그인 센터로 이동합니다.'+String.fromCharCode(10)+'(이동 주소는 확정 후 정의)')}
+function idFind(){window.open('https://cert.geps.or.kr/g_mypage/member/itgFindID.jsp','_blank')}
+function resetAuth(){if(authed){authed=false;$('authOk').style.display='none'}}
+$('nm').addEventListener('input',resetAuth);
+$('uid').addEventListener('input',resetAuth);
 function auth(){
   const uid=$('uid').value.trim(),nm=$('nm').value.trim();
   if(!nm){al('이름을 입력해주세요.');return}
