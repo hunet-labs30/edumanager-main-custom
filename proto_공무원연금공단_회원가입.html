@@ -114,8 +114,9 @@ body.mob .act{flex-direction:column;align-items:stretch}
     <div class="row"><label class="t">이메일<i>*</i></label><div class="fld"><input type="email" id="em" class="w300"><span class="hint">수강관련 정보, 비밀번호 찾기, 학습 독려를 위해 필요한 정보이니 정확히 입력해주세요.</span></div></div>
     <div class="row"><label class="t">휴대전화번호<i>*</i></label><div class="fld"><select><option>010</option><option>011</option><option>016</option></select>-<input type="text" id="p2" class="w80">-<input type="text" id="p3" class="w80"><span class="hint">학습 독려를 위해 필요한 정보이니 정확히 입력해주세요.</span></div></div>
     <div class="row"><label class="t">전화번호</label><div class="fld"><input type="text" class="w60">-<input type="text" class="w60">-<input type="text" class="w60"></div></div>
-    <div class="row"><label class="t">주소</label><div class="fld" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:8px"><input type="text" class="w120"><button class="btn">우편번호 찾기</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" class="w260"><input type="text" class="w200" placeholder="상세주소를 입력하세요"></div></div></div>
+    <div class="row" id="addrRow"><label class="t">주소</label><div class="fld" style="flex-direction:column;align-items:stretch"><div style="display:flex;gap:8px"><input type="text" class="w120"><button class="btn">우편번호 찾기</button></div><div style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" class="w260"><input type="text" class="w200" placeholder="상세주소를 입력하세요"></div></div></div>
 
+    <div class="demo" id="saveRes" style="display:none;margin:12px 0 0"></div>
     <div class="act"><button class="sub" onclick="join()">가입완료 ✎</button><button class="can">가입취소 ✕</button></div>
   </div>
 </div>
@@ -150,9 +151,12 @@ function join(){
   if(![...document.getElementsByName('job')].some(x=>x.checked)){al('재직여부를 선택해주세요.');return}
   if(!$('dept').value.trim()){al('소속정보를 입력해주세요.');return}
   if(!$('em').value.trim()){al('이메일을 입력해 주세요. 수강관련 정보, 비밀번호 찾기, 학습 독려를 위해 필요한 정보이니 정확히 입력해주세요.');return}
+  $('saveRes').style.display='block';$('saveRes').textContent='프로토타입 전용: 회원정보 부서 = '+$('dept').value.trim()+' (입력한 소속정보가 부서에 저장됩니다)';
   al('회원가입이 완료되었습니다. 정보 확인을 위해 다시 한번 로그인을 해주세요')
 }
-function resetAll(){authed=false;$('authBtn').textContent='인증하기';$('authBtn').disabled=false;$('authBtn').style.cssText='';$('nm').readOnly=false;$('uid').readOnly=false;$('nm').style.background='';$('uid').style.background='';document.querySelectorAll('input[type=text],input[type=email],input[type=password]').forEach(i=>i.value='');document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelector('input[name=kind]').checked=true;$('mAlert').classList.remove('show');$('pwErr').style.display='none'}
+function togAddr(){$('addrRow').style.display=$('plat').value==='02'?'none':''}
+$('plat').addEventListener('change',togAddr);
+function resetAll(){$('saveRes').style.display='none';authed=false;$('authBtn').textContent='인증하기';$('authBtn').disabled=false;$('authBtn').style.cssText='';$('nm').readOnly=false;$('uid').readOnly=false;$('nm').style.background='';$('uid').style.background='';document.querySelectorAll('input[type=text],input[type=email],input[type=password]').forEach(i=>i.value='');document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);document.querySelector('input[name=kind]').checked=true;$('mAlert').classList.remove('show');$('pwErr').style.display='none'}
 </script>
 </body>
 </html>
