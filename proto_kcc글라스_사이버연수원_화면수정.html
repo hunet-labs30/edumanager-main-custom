@@ -206,14 +206,16 @@ body.nomk .nb-wrap{display:none!important}
   <div class="grp">에듀매니저 (관리자)</div>
   <a data-s="a1"><i>9</i>커뮤니티 관리</a>
   <a data-s="a2"><i>10</i>외부교육 신청 · 과정 상세</a>
-  <a data-s="a2b"><i>11</i>외부교육 신청 수정</a>
-  <a data-s="a3"><i>12</i>결과보고서 확인·수정</a>
+  <a data-s="a2c"><i>11</i>외부교육 신청 등록 (과정 개설 하기)</a>
+  <a data-s="a2b"><i>12</i>외부교육 신청 수정</a>
+  <a data-s="a3b"><i>13</i>결과보고서 등록</a>
+  <a data-s="a3"><i>14</i>결과보고서 확인·수정</a>
   <div class="grp">연수원 모바일 (PC와 동일 적용)</div>
-  <a data-s="m1"><i>13</i>메뉴 · 1:1문의 삭제</a>
-  <a data-s="m2"><i>14</i>사외교육 신청</a>
-  <a data-s="m3"><i>15</i>교육결과보고</a>
-  <a data-s="m4"><i>16</i>전파교육 자료</a>
-  <a data-s="m5"><i>17</i>결재 관리 팝업</a>
+  <a data-s="m1"><i>15</i>메뉴 · 1:1문의 삭제</a>
+  <a data-s="m2"><i>16</i>사외교육 신청</a>
+  <a data-s="m3"><i>17</i>교육결과보고</a>
+  <a data-s="m4"><i>18</i>전파교육 자료</a>
+  <a data-s="m5"><i>19</i>결재 관리 팝업</a>
   <label><input type="checkbox" id="mkt" checked> 변경 표시 보기</label>
 </div>
 
@@ -592,9 +594,9 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
       <h5 style="border-top:0;margin-top:6px;border-bottom:0;padding:0">수강생정보</h5>
       <table class="f top1"><tr><th>신청자</th><td>· 이유미 - kccglass-ymlee0030, 22600030, 안전환경팀.환경보건</td></tr></table>
       <h5 style="border-bottom:1px solid #555">교육과정정보</h5>
-      <table class="f"><tr><th>교육명</th><td>구조 및 응급처치 교육</td></tr><tr><th>교육분류</th><td>사외-직무역량개발</td></tr><tr><th>교육기간</th><td>2026-11-18 ~ 2026-11-18</td></tr><tr><th>교육시간</th><td>4시간</td></tr><tr><th>교육비용</th><td>0원</td></tr><tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부)</div></th><td>일반교육</td></tr></table>
+      <table class="f"><tr><th>교육명</th><td>구조 및 응급처치 교육</td></tr><tr><th>교육분류 <span class="mk">고정</span></th><td>사외-직무역량개발</td></tr><tr><th>교육기간</th><td>2026-11-18 ~ 2026-11-18</td></tr><tr><th>교육시간</th><td>4시간</td></tr><tr><th>교육비용</th><td>0원</td></tr><tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부)</div></th><td>일반교육</td></tr></table>
       <h5>교육기관정보</h5>
-      <table class="f"><tr><th>교육기관명</th><td>노원구보건소</td></tr><tr><th>교육기관 전화번호</th><td></td></tr><tr><th>교육 URL</th><td>http://</td></tr><tr><th>교육장소</th><td>서울 노원구 노해로 437, 노원구청 별관1층 심폐소생술 교육장</td></tr></table>
+      <table class="f"><tr><th>교육기관명</th><td>노원구보건소</td></tr><tr><th>교육 URL</th><td>http://</td></tr><tr><th>교육장소</th><td>서울 노원구 노해로 437, 노원구청 별관1층 심폐소생술 교육장</td></tr></table>
       <h5>교육내용</h5>
       <table class="f"><tr><th>교육내용</th><td>- 구조 및 응급처치교육(4시간)<br>&nbsp;&nbsp;- 일상에서 응급환자 발생 시 대처하는 응급처치 요령, 심폐소생술의 이론과 술기, 자동심장충격기(AED) 사용법을 배울 수 있는 과정입니다.</td></tr>
         <tr><th>교육 신청 목적 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 교육목적)</div></th><td class="pre">1. 해당 교육 수강이 필요한 이유를 구체적으로 작성해 주세요.
@@ -604,43 +606,99 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
 응급활동의 원칙 및 내용, 기본인명구조술(이론·실습) 등 현업 적용 예정<div class="note-mk" style="margin:6px 0 0">신청 시 분리해 입력한 1번, 2번 내용을 항목별로 조회합니다.</div></td></tr>
         <tr><th>첨부파일</th><td></td></tr></table>
       <div style="text-align:center;margin:18px 0"><button class="sbt red" onclick="go('a2b')">수정하기</button> <button class="sbt" style="padding:9px 18px">목록</button> <button class="sbt" style="padding:9px 18px">삭제</button></div>
-      <div class="note-mk" style="max-width:none">결재여부 · 최종승인(승인대기/승인완료/반려) 처리 방식과 결재현황 팝업(결재자 의견 두 컬럼)은 변경 없이 현행 유지합니다.</div>
+      <div class="note-mk" style="max-width:none">결재여부 · 최종승인(승인대기/승인완료/반려) 처리 방식과 결재현황 팝업(결재자 의견 두 컬럼)은 변경 없이 현행 유지합니다. 교육분류는 사외-직무역량개발로 고정 표시하고, 교육기관 전화번호 항목은 삭제합니다.</div>
     </div></div></div></section>
 
-<!-- a3 -->
-<section class="screen" id="a2b"><div class="secbar"><span class="no">11</span>에듀매니저 · 외부교육 신청 수정 (과정 개설 하기) <small>과정 상세에서 [수정하기] 클릭 시 이동 / 법정교육 여부 · 교육 신청 목적</small></div><div class="adm">
+<!-- a2c -->
+<section class="screen" id="a2c"><div class="secbar"><span class="no">11</span>에듀매니저 · 외부교육 신청 등록 (과정 개설 하기) <small>신청 현황의 [과정개설] 클릭 시 이동 / 연수원 사외교육 신청과 같은 항목</small></div><div class="adm">
+  <div class="sb"><div class="lg">⬡ 교육운영관리시스템</div><div class="mn">⌂ 메인</div><div class="g">수강생 <span>⌄</span></div><div class="g">학습설정 <span>⌄</span></div><div class="g">온라인과정 <span>⌄</span></div><div class="g">오프라인과정 <span>⌄</span></div><div class="g on">외부교육 <span>⌃</span></div><div class="sub"><div class="on">외부교육신청</div><div>결과보고서</div></div><div class="g">학점관리 <span>⌄</span></div><div class="g">사이트설정 <span>⌄</span></div><div class="g">게시글관리 <span>⌄</span></div></div>
+  <div class="mainc"><div class="top"><span class="pt">외부교육 과정관리</span><span class="rt">KCC글라스 (12080) <span class="chip">Platinum</span><span class="chip sq">메뉴얼</span><span class="chip gr">기업변경</span></span></div>
+    <div class="body"><h4 style="font-size:16px">과정 개설 하기</h4>
+      <h5 style="margin-top:8px">신청자 정보</h5>
+      <table class="f"><tr><th>*신청자</th><td><input type="text" style="width:260px" placeholder="신청자(임직원)를 선택해 주세요." readonly> <button class="sbt">임직원 선택</button></td></tr></table>
+      <h5>교육과정 정보</h5>
+      <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%"></td></tr><tr><th>교육분류 <span class="mk">고정</span></th><td>사외-직무역량개발<div style="font-size:11px;color:#aaa;margin-top:3px">(기존: 사내/사외, 직무역량개발/자기개발 4개 중 선택)</div></td></tr>
+        <tr><th>*교육기간</th><td><input type="text" style="width:90px"> ~ <input type="text" style="width:90px"></td></tr><tr><th>*교육시간</th><td><input type="text" style="width:60px"> 시간</td></tr><tr><th>*교육비용</th><td><input type="text" style="width:90px"> 원</td></tr>
+        <tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부 · 비환급/환급)</div></th><td><label><input type="radio" name="gl"> 법정교육</label> &nbsp; <label><input type="radio" name="gl" checked> 일반교육</label></td></tr></table>
+      <h5>교육기관 정보</h5>
+      <table class="f"><tr><th>*교육기관명</th><td><input type="text" style="width:96%"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>*교육장소 <span class="mk">필수</span></th><td><input type="text" style="width:260px"></td></tr></table>
+      <div class="note-mk" style="max-width:none">교육기관 전화번호 항목은 삭제합니다. 교육장소는 필수 입력입니다.</div>
+      <h5>교육내용</h5>
+      <table class="f"><tr><th>교육내용</th><td><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea></textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div></td></tr>
+        <tr><th>*교육 신청 목적 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 교육목적)</div></th><td><div style="font-weight:700;margin:0 0 4px">1. 해당 교육 수강이 필요한 이유를 구체적으로 작성해 주세요.</div><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea></textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div>
+          <div style="font-weight:700;margin:12px 0 4px">2. 교육 이수 후 교육 내용을 참고하거나 적용할 업무/과제를 구체적으로 작성해 주세요.</div><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea></textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div><div class="note-mk" style="margin:6px 0 0">연수원 신청과 같이 1번, 2번 모두 필수 입력입니다. 교육내용은 필수가 아닙니다.</div></td></tr>
+        <tr><th>첨부파일</th><td><button class="sbt" style="background:#ddd">Select...</button><div style="font-size:11px;color:#777;margin-top:6px">(업로드 용량제한 30MB)</div></td></tr></table>
+      <div style="text-align:center;margin:16px 0"><button class="sbt red" onclick="toast('신청되었습니다. (시연)')">신청하기</button> <button class="sbt" style="padding:9px 18px" onclick="go('a2')">취소</button></div>
+    </div></div></div></section>
+
+<!-- a2b -->
+<section class="screen" id="a2b"><div class="secbar"><span class="no">12</span>에듀매니저 · 외부교육 신청 수정 (과정 개설 하기) <small>과정 상세에서 [수정하기] 클릭 시 이동 / 법정교육 여부 · 교육 신청 목적</small></div><div class="adm">
   <div class="sb"><div class="lg">⬡ 교육운영관리시스템</div><div class="mn">⌂ 메인</div><div class="g">수강생 <span>⌄</span></div><div class="g">학습설정 <span>⌄</span></div><div class="g">온라인과정 <span>⌄</span></div><div class="g">오프라인과정 <span>⌄</span></div><div class="g on">외부교육 <span>⌃</span></div><div class="sub"><div class="on">외부교육신청</div><div>결과보고서</div></div><div class="g">학점관리 <span>⌄</span></div><div class="g">사이트설정 <span>⌄</span></div><div class="g">게시글관리 <span>⌄</span></div></div>
   <div class="mainc"><div class="top"><span class="pt">외부교육 과정관리</span><span class="rt">KCC글라스 (12080) <span class="chip">Platinum</span><span class="chip sq">메뉴얼</span><span class="chip gr">기업변경</span></span></div>
     <div class="body"><h4 style="font-size:16px">과정 개설 하기</h4>
       <h5 style="margin-top:8px">수강생정보</h5>
       <table class="f"><tr><th>신청자</th><td>· 홍길동 - hong01, 22500000, 생산기술팀</td></tr></table>
       <h5>교육과정 정보</h5>
-      <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%" value="구조 및 응급처치 교육"></td></tr><tr><th>*교육분류</th><td><label><input type="radio" name="bc"> 사내-직무역량개발</label> &nbsp; <label><input type="radio" name="bc"> 사내-자기개발</label> &nbsp; <label><input type="radio" name="bc" checked> 사외-직무역량개발</label> &nbsp; <label><input type="radio" name="bc"> 사외-자기개발</label></td></tr>
+      <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%" value="구조 및 응급처치 교육"></td></tr><tr><th>교육분류 <span class="mk">고정</span></th><td>사외-직무역량개발<div style="font-size:11px;color:#aaa;margin-top:3px">(기존: 사내/사외, 직무역량개발/자기개발 4개 중 선택)</div></td></tr>
         <tr><th>*교육기간</th><td><input type="text" value="2026-11-18" style="width:90px"> ~ <input type="text" value="2026-11-18" style="width:90px"></td></tr><tr><th>*교육시간</th><td><input type="text" value="4" style="width:60px"> 시간</td></tr><tr><th>교육비용</th><td><input type="text" value="0" style="width:90px"> 원</td></tr>
         <tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부 · 비환급/환급)</div></th><td><label><input type="radio" name="bl"> 법정교육</label> &nbsp; <label><input type="radio" name="bl" checked> 일반교육</label></td></tr></table>
       <h5>교육기관 정보</h5>
-      <table class="f"><tr><th>*교육기관명</th><td><input type="text" style="width:96%" value="노원구보건소"></td></tr><tr><th>교육기관 전화번호</th><td><input type="text" style="width:90px"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>*교육장소</th><td><input type="text" style="width:260px" value="서울 노원구 노해로 437, 노원구청 별관1층"></td></tr></table>
+      <table class="f"><tr><th>*교육기관명</th><td><input type="text" style="width:96%" value="노원구보건소"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>*교육장소</th><td><input type="text" style="width:260px" value="서울 노원구 노해로 437, 노원구청 별관1층"></td></tr></table>
       <h5>교육내용</h5>
       <table class="f"><tr><th>교육내용</th><td><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea>- 구조 및 응급처치교육(4시간)
   - 일상에서 응급환자 발생 시 대처하는 응급처치 요령, 심폐소생술의 이론과 술기, 자동심장충격기(AED) 사용법을 배울 수 있는 과정입니다.</textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div></td></tr>
-        <tr><th>교육 신청 목적 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 교육목적)</div></th><td><div style="font-weight:700;margin:0 0 4px">1. 해당 교육 수강이 필요한 이유를 구체적으로 작성해 주세요.</div><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea>응급의료법 제14조 대상자(자동심장충격기 관리책임자)에 해당하여 이 내용을 교육해 함.</textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div>
+        <tr><th>*교육 신청 목적 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 교육목적)</div></th><td><div style="font-weight:700;margin:0 0 4px">1. 해당 교육 수강이 필요한 이유를 구체적으로 작성해 주세요.</div><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea>응급의료법 제14조 대상자(자동심장충격기 관리책임자)에 해당하여 이 내용을 교육해 함.</textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div>
           <div style="font-weight:700;margin:12px 0 4px">2. 교육 이수 후 교육 내용을 참고하거나 적용할 업무/과제를 구체적으로 작성해 주세요.</div><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea>응급활동의 원칙 및 내용, 기본인명구조술(이론·실습) 등 현업 적용 예정</textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div><div class="note-mk" style="margin:6px 0 0">연수원 신청 화면에서 분리해 입력한 1번, 2번 내용을 입력란 2개로 조회·수정합니다. 기존 데이터의 "교육목적" 값은 항목명만 "교육 신청 목적"으로 바뀌어 그대로 보입니다.</div></td></tr>
         <tr><th>첨부파일</th><td><button class="sbt" style="background:#ddd">Select...</button><div style="font-size:11px;color:#777;margin-top:6px">(업로드 용량제한 10MB)</div></td></tr></table>
       <div style="text-align:center;margin:16px 0"><button class="sbt red" onclick="toast('수정되었습니다. (시연)')">수정하기</button> <button class="sbt" style="padding:9px 18px" onclick="go('a2')">목록</button> <button class="sbt" style="padding:9px 18px">삭제</button></div>
     </div></div></div></section>
 
-<section class="screen" id="a3"><div class="secbar"><span class="no">12</span>에듀매니저 · 결과보고서 확인·수정 <small>법정교육 여부 / 활용도 보고</small></div><div class="adm">
+<section class="screen" id="a3b"><div class="secbar"><span class="no">13</span>에듀매니저 · 결과보고서 등록 <small>결과보고서 목록의 [결과보고 등록] 클릭 시 이동 / 연수원 결과보고와 같은 항목</small></div><div class="adm">
+  <div class="sb"><div class="lg">⬡ 교육운영관리시스템</div><div class="mn">⌂ 메인</div><div class="g">수강생 <span>⌄</span></div><div class="g">학습설정 <span>⌄</span></div><div class="g">온라인과정 <span>⌄</span></div><div class="g">오프라인과정 <span>⌄</span></div><div class="g on">외부교육 <span>⌃</span></div><div class="sub"><div>외부교육신청</div><div class="on">결과보고서</div></div><div class="g">학점관리 <span>⌄</span></div><div class="g">사이트설정 <span>⌄</span></div><div class="g">게시글관리 <span>⌄</span></div></div>
+  <div class="mainc"><div class="top"><span class="pt">외부교육 결과보고</span><span class="rt">KCC글라스 (12080) <span class="chip">Platinum</span><span class="chip sq">메뉴얼</span><span class="chip gr">기업변경</span></span></div>
+    <div class="body"><h4 style="font-size:16px">결과보고 등록</h4>
+      <h5 style="margin-top:8px">교육과정 정보</h5>
+      <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%"></td></tr><tr><th>교육분류 <span class="mk">고정</span></th><td>사외-직무역량개발<div style="font-size:11px;color:#aaa;margin-top:3px">(기존: 사내/사외, 직무역량개발/자기개발 4개 중 선택)</div></td></tr>
+        <tr><th>*교육기간</th><td><input type="text" style="width:90px"> ~ <input type="text" style="width:90px"></td></tr><tr><th>*교육시간</th><td><input type="text" style="width:60px"> 시간</td></tr><tr><th>*교육비용</th><td><input type="text" style="width:90px"> 원</td></tr>
+        <tr><th>*교육기관명</th><td><input type="text" style="width:96%"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>*교육장소 <span class="mk">필수</span></th><td><input type="text" style="width:260px"></td></tr>
+        <tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부 · 비환급/환급)</div></th><td><label><input type="radio" name="gbl"> 법정교육</label> &nbsp; <label><input type="radio" name="gbl" checked> 일반교육</label></td></tr>
+        <tr><th>*인정시간 <span class="mk">이수학점 대체</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 이수학점)</div></th><td><input type="text" style="width:90px"> 시간</td></tr></table>
+      <div class="note-mk" style="max-width:none">교육분류는 사외-직무역량개발로 고정하고, 이수학점은 삭제하고 인정시간으로 통일하며, 교육기관 전화번호는 삭제합니다. 교육장소는 필수 입력입니다.</div>
+      <h5>조직 내 전파교육</h5>
+      <table class="f"><tr><th>전파교육 시간</th><td><input type="text" style="width:96%"></td></tr><tr><th>전파교육 장소</th><td><input type="text" style="width:96%"></td></tr><tr><th>전파교육 참석자</th><td><input type="text" style="width:96%"></td></tr></table>
+      <h5>교육내용</h5>
+      <table class="f"><tr><th>*교육내용 <span class="mk">필수</span></th><td><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea placeholder="업무에 활용할 교육내용을 구체적으로 작성해 주세요."></textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div></td></tr>
+        <tr><th>교육목적 <span class="mk del">삭제</span><div style="font-weight:400;font-size:11px;color:#aaa">(연수원 교육소감 입력 내용)</div></th><td><div class="delbox">교육목적(교육소감) 입력란 삭제</div></td></tr>
+        <tr><th>첨부파일 <span class="mk">다시 활성화</span></th><td><div style="color:#e60012;font-weight:700;font-size:11.5px;line-height:1.6;margin-bottom:6px">첨부 : 교육 수료증(이수증), 전파교육 실시 사진, 전파교육 자료<br>&nbsp;&nbsp;&nbsp;(*3개 자료 모두 첨부하여 결과보고서 작성 완료 시, 인사팀 검토 후 교육시간 인정) <span class="mk">안내 추가</span></div><button class="sbt" style="background:#ddd">Select...</button><div style="font-size:11px;color:#777;margin-top:6px">(업로드 용량제한 10MB)</div></td></tr></table>
+      <h5>교육 활용도 보고 <span class="mk">신규</span></h5>
+      <table class="f">
+        <tr><th>해당 교육 수강이 필요한 이유<br>사전 작성 내용</th><td><textarea style="width:96%;height:44px"></textarea><div class="note-mk" style="margin:6px 0 0">신청 없이 직접 등록하므로 사전 작성 두 항목도 입력란으로 제공합니다. (연수원에서 메뉴로 바로 작성할 때와 같은 규칙)</div></td></tr>
+        <tr><th>교육 이수 후 교육 내용을 참고하거나<br>적용할 업무/과제<br>사전 작성 내용</th><td><textarea style="width:96%;height:44px"></textarea></td></tr>
+        <tr><th>*실제 활용 수준 <span style="font-weight:400;color:#aaa">(하나만 선택)</span></th><td>
+          <label style="display:block;padding:5px 0"><input type="radio" name="glv"> <b>직접 적용</b> <span style="color:#777">현재 수행 중인 업무, 프로세스, 산출물 등에 직접 반영</span></label><label style="display:block;padding:5px 0"><input type="radio" name="glv"> <b>업무 참고</b> <span style="color:#777">트렌드 분석, 신규 업무 기획안 작성 등의 구체적 참고 자료로 활용</span></label><label style="display:block;padding:5px 0"><input type="radio" name="glv"> <b>미활용</b> <span style="color:#777">현업에 적용하거나 참고하지 않음</span></label></td></tr>
+        <tr><th>적용/참고 업무</th><td><input type="text" style="width:96%" placeholder="예: 인도네시아 유리 수입 프로세스 개선안"></td></tr>
+        <tr><th>적용/참고 내용</th><td><input type="text" style="width:96%" placeholder="예: 교육에서 배운 A지표를 기획안 작성 시 벤치마킹 지표로 참고함"></td></tr>
+        <tr><th>성과 및 변화</th><td><input type="text" style="width:96%" placeholder="예: 인보이스 오기입 0건 달성, 관련 리서치 소요 시간 20% 단축"></td></tr>
+        <tr><th>미활용 사유 <span style="font-weight:400;color:#aaa">(하나만 선택)</span></th><td>
+          <label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>업무 상황 변동</b> <span style="color:#777">적용 예정이었던 프로젝트나 업무가 지연되거나 취소됨</span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>환경적 제약</b> <span style="color:#777">적용을 시도했으나, 예산/인프라/권한 등 조직 제약으로 적용 불가</span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>교육 내용 불일치</b> <span style="color:#777">실제 교육 내용이 사전 커리큘럼 및 예측한 내용과 달라 적용 불가</span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>향후 활용 예정</b> <span style="color:#777">구체적으로 언제, 어떤 업무에 적용할 예정인지 기재 &nbsp;<input type="text" style="width:40%"></span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>기타 사유</b> <span style="color:#777">직접 입력 &nbsp;<input type="text" style="width:55%"></span></label></td></tr></table>
+      <div class="note-mk" style="max-width:none">활용도 보고의 활성·필수 조건은 연수원 결과보고와 같습니다. 법정교육을 선택하면 활용도 보고는 작성하지 않아도 등록할 수 있습니다.</div>
+      <h5>참석자 <span class="mk">필수</span></h5>
+      <table class="f"><tr><th>*참석자</th><td><button class="sbt">참석자 선택/추가</button> <span style="color:#777;font-size:12px">한 명 이상 선택해야 등록할 수 있습니다. 선택하지 않으면 안내 후 등록되지 않습니다.</span><table class="l" style="margin-top:8px"><thead><tr><th>이름</th><th>아이디</th><th>사번</th><th>부서</th><th>관리</th></tr></thead><tbody><tr><td colspan="5" style="color:#999">선택된 참석자가 없습니다.</td></tr></tbody></table></td></tr></table>
+      <div style="text-align:center;margin:16px 0"><button class="sbt red" onclick="toast('등록되었습니다. (시연)')">신청하기</button> <button class="sbt" style="padding:9px 18px">목록</button></div>
+    </div></div></div></section>
+
+<section class="screen" id="a3"><div class="secbar"><span class="no">14</span>에듀매니저 · 결과보고서 확인·수정 <small>법정교육 여부 / 활용도 보고</small></div><div class="adm">
   <div class="sb"><div class="lg">⬡ 교육운영관리시스템</div><div class="mn">⌂ 메인</div><div class="g">수강생 <span>⌄</span></div><div class="g">학습설정 <span>⌄</span></div><div class="g">온라인과정 <span>⌄</span></div><div class="g">오프라인과정 <span>⌄</span></div><div class="g on">외부교육 <span>⌃</span></div><div class="sub"><div>외부교육신청</div><div class="on">결과보고서</div></div><div class="g">학점관리 <span>⌄</span></div><div class="g">사이트설정 <span>⌄</span></div><div class="g">게시글관리 <span>⌄</span></div></div>
   <div class="mainc"><div class="top"><span class="pt">외부교육 결과보고</span><span class="rt">KCC글라스 (12080) <span class="chip">Platinum</span><span class="chip sq">메뉴얼</span><span class="chip gr">기업변경</span></span></div>
     <div class="body"><h4 style="font-size:16px">결과보고 수정</h4>
       <h5 style="margin-top:8px">신청자정보</h5>
       <table class="f"><tr><th>이름</th><td>홍길동</td></tr><tr><th>사번</th><td>22500000</td></tr><tr><th>부서</th><td>생산기술팀</td></tr></table>
       <h5>교육과정 정보</h5>
-      <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%" value="AI 활용 공정데이터 문제 해결"></td></tr><tr><th>*교육분류</th><td><label><input type="radio" name="ac"> 사내-직무역량개발</label> &nbsp; <label><input type="radio" name="ac"> 사내-자기개발</label> &nbsp; <label><input type="radio" name="ac" checked> 사외-직무역량개발</label> &nbsp; <label><input type="radio" name="ac"> 사외-자기개발</label></td></tr>
+      <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%" value="AI 활용 공정데이터 문제 해결"></td></tr><tr><th>교육분류 <span class="mk">고정</span></th><td>사외-직무역량개발<div style="font-size:11px;color:#aaa;margin-top:3px">(기존: 사내/사외, 직무역량개발/자기개발 4개 중 선택)</div></td></tr>
         <tr><th>*교육기간</th><td><input type="text" value="2026-10-27" style="width:90px"> ~ <input type="text" value="2026-10-28" style="width:90px"></td></tr><tr><th>*교육시간</th><td><input type="text" value="12.0" style="width:60px"> 시간</td></tr><tr><th>*교육비용</th><td><input type="text" value="0" style="width:90px"> 원</td></tr>
-        <tr><th>*교육기관명</th><td><input type="text" style="width:96%" value="글로벌상생협력센터"></td></tr><tr><th>교육기관 전화번호</th><td><input type="text" style="width:90px"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>*교육장소</th><td><input type="text" style="width:160px" value="글로벌상생협력센터"></td></tr>
+        <tr><th>*교육기관명</th><td><input type="text" style="width:96%" value="글로벌상생협력센터"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>*교육장소</th><td><input type="text" style="width:160px" value="글로벌상생협력센터"></td></tr>
         <tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부 · 비환급/환급)</div></th><td><label><input type="radio" name="al" onchange="admCalc()"> 법정교육</label> &nbsp; <label><input type="radio" name="al" checked onchange="admCalc()"> 일반교육</label></td></tr>
-        <tr><th>*이수학점</th><td><input type="text" style="width:90px" value="1"></td></tr></table>
+        <tr><th>*인정시간 <span class="mk">이수학점 대체</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 이수학점)</div></th><td><input type="text" style="width:90px" value="12.0"> 시간</td></tr></table>
       <h5>조직 내 전파교육</h5>
       <table class="f"><tr><th>전파교육 시간</th><td><input type="text" style="width:96%" value="11/11 16:00~16:30"></td></tr><tr><th>전파교육 장소</th><td><input type="text" style="width:96%" value="생산부 소회의실"></td></tr><tr><th>전파교육 참석자</th><td><input type="text" style="width:96%" value="생산2팀 김OO 사원"></td></tr></table>
       <h5>교육내용</h5>
@@ -667,7 +725,7 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
         <tr><th>미활용 사유 <span style="font-weight:400;color:#aaa">(하나만 선택)</span></th><td>
           <label style="display:block;padding:5px 0"><input type="radio" name="awh" value="1"> <b>업무 상황 변동</b> <span style="color:#777">적용 예정이었던 프로젝트나 업무가 지연되거나 취소됨</span></label><label style="display:block;padding:5px 0"><input type="radio" name="awh" value="2"> <b>환경적 제약</b> <span style="color:#777">적용을 시도했으나, 예산/인프라/권한 등 조직 제약으로 적용 불가</span></label><label style="display:block;padding:5px 0"><input type="radio" name="awh" value="3"> <b>교육 내용 불일치</b> <span style="color:#777">실제 교육 내용이 사전 커리큘럼 및 예측한 내용과 달라 적용 불가</span></label><label style="display:block;padding:5px 0"><input type="radio" name="awh" value="4"> <b>향후 활용 예정</b> <span style="color:#777">구체적으로 언제, 어떤 업무에 적용할 예정인지 기재 &nbsp;<input id="awh1" type="text" style="width:40%"></span></label><label style="display:block;padding:5px 0"><input type="radio" name="awh" value="5"> <b>기타 사유</b> <span style="color:#777">직접 입력 &nbsp;<input id="awh2" type="text" style="width:55%"></span></label></td></tr></table>
       <div style="text-align:center;margin:16px 0"><button class="sbt red">수정하기</button> <button class="sbt" style="padding:9px 18px">목록</button></div>
-      <div class="note-mk" style="max-width:none">결과보고서 목록, 상세, 엑셀 다운로드, 컬럼매핑에도 변경된 항목명과 신규 항목을 동일하게 반영합니다. 기존 결과보고 데이터는 이관하지 않고 신규 화면에 새로 쌓습니다. (고객사 확정)</div>
+      <div class="note-mk" style="max-width:none">결과보고서 목록, 상세, 엑셀 다운로드, 컬럼매핑에도 변경된 항목명과 신규 항목을 동일하게 반영합니다. 컬럼매핑에서는 환급여부, 학점, 교육소감, 교육만족도, 업무활용도 등 변경 전 항목을 삭제하고 법정교육 여부, 인정시간, 활용도 보고 항목(실제 활용 수준, 적용/참고 업무·내용, 성과 및 변화, 미활용 사유)을 추가합니다. 기존 결과보고 데이터는 이관하지 않고 신규 화면에 새로 쌓습니다. (고객사 확정)</div>
     </div></div></div></section>
 
 <!-- ============ 연수원 모바일 ============ -->
@@ -702,7 +760,7 @@ body.nomk .ph .dl{display:none}
 
 <!-- m1 -->
 <section class="screen mob" id="m1">
-  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">13</span>연수원 모바일 · 메뉴 <small>1:1문의 삭제 / 전파교육 자료 추가 (PC 화면과 동일 적용)</small></div>
+  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">15</span>연수원 모바일 · 메뉴 <small>1:1문의 삭제 / 전파교육 자료 추가 (PC 화면과 동일 적용)</small></div>
   <div class="wrap">
     <div><p class="cap cp">변경 전</p><div class="ph"><div class="phh"><span class="bk"></span>메뉴<span class="ic">✕</span></div><div class="phb menu">
       <a>공지사항 <span>⌄</span></a><a>온라인교육 <span>⌄</span></a><a>사외교육 <span>⌄</span></a><a class="sb2">교육참가신청</a><a class="sb2">교육결과보고</a><a>나의 교육관리 <span>⌄</span></a>
@@ -715,7 +773,7 @@ body.nomk .ph .dl{display:none}
 
 <!-- m2 -->
 <section class="screen mob" id="m2">
-  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">14</span>연수원 모바일 · 사외교육 신청 <small>PC 3번 화면과 동일 적용</small></div>
+  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">16</span>연수원 모바일 · 사외교육 신청 <small>PC 3번 화면과 동일 적용</small></div>
   <div class="wrap"><div><p class="cap cp">변경 후</p><div class="ph"><div class="phh"><span class="bk">‹</span>사외교육<span class="ic">⌕ ☰</span></div><div class="phb">
     <div class="nt"><b>[필독] 사외교육 신청 유의사항</b><br><span class="r">1. 교육비 결재선 : 무료-팀장 / 50만원 이하-임원 / 50만원 초과-본부장<br>2. 본인 신청 원칙 (일괄/대리 신청 불가)<br>3. 교육 신청 목적이 불분명하거나 구체적이지 않은 형식적인 경우, 담당자 검토 후 반려 가능</span> <span class="mk">신규</span><br><span class="r">4. 사외교육 수강 후 '교육결과보고' 필히 작성 필요<br>&nbsp;&nbsp;&nbsp;(※ 50만원 초과 교육의 경우 '교육결과보고' 미제출시 해당 연도 추가 사외교육 결재 보류)</span> <span class="mk">신규</span><br><span class="r">5. 법정교육도 이력관리를 위해 신청 必</span> <span class="mk">신규</span></div>
     <h4>외부교육 신청하기</h4>
@@ -741,7 +799,7 @@ body.nomk .ph .dl{display:none}
 
 <!-- m3 -->
 <section class="screen mob" id="m3">
-  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">15</span>연수원 모바일 · 교육결과보고 <small>PC 5번 화면과 동일 적용</small></div>
+  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">17</span>연수원 모바일 · 교육결과보고 <small>PC 5번 화면과 동일 적용</small></div>
   <div class="wrap"><div><p class="cap cp">변경 후</p><div class="ph"><div class="phh"><span class="bk">‹</span>교육결과보고<span class="ic">⌕ ☰</span></div><div class="phb">
     <div class="nt"><b>[필독] 작성시 유의 사항</b><br><span class="r">1. [전결권한] : 상위 조직책임자<br>2. 첨부 : 교육 수료증(이수증), 전파교육 실시 사진, 전파교육 자료 (*3개 자료 모두 첨부하여 결과보고서 작성 완료 시, 인사팀 검토 후 교육시간 인정)<br>3. 전파교육 자료 필수 항목 : 교육명, 교육일자, 교육주관처, 교육강사, 교육참석자(소속/이름/직급)<br>&nbsp;&nbsp;&nbsp;*전파 교육자료는 <u>교육플랫폼 게시판</u>에 게시될 예정</span> <span class="mk">게시판 변경</span><br><span class="r">4. 50만원 초과 교육의 경우 '교육결과보고' 미제출시 해당 연도 추가 사외교육 결재 보류</span> <span class="mk">신규</span></div>
     <h4>결과보고 등록하기</h4>
@@ -778,7 +836,7 @@ body.nomk .ph .dl{display:none}
 
 <!-- m4 -->
 <section class="screen mob" id="m4">
-  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">16</span>연수원 모바일 · 전파교육 자료 <small>목록 · 글쓰기 · 상세 (PC 6~8번 화면과 동일 적용)</small></div>
+  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">18</span>연수원 모바일 · 전파교육 자료 <small>목록 · 글쓰기 · 상세 (PC 6~8번 화면과 동일 적용)</small></div>
   <div class="wrap">
     <div><p class="cap cp">목록 (1:1문의 게시판 모바일 화면과 같은 구조)</p><div class="ph"><div class="phh"><span class="bk">←</span>전파교육 자료<span class="ic">⌕ ☰</span></div><div class="phb" style="padding:0 0 16px">
       <div style="display:flex;gap:16px;overflow:hidden;white-space:nowrap;padding:14px 16px;font-size:13px;font-weight:700;color:#555;border-bottom:1px solid #e5e7ec"><span style="color:#0a2fb0">전체</span><span>영업본부</span><span>생산본부</span><span>관리본부</span><span>SCM</span><span>EHS위원회</span></div>
@@ -824,7 +882,7 @@ body.nomk .ph .dl{display:none}
 .pp .cs{font-size:12px;font-weight:700;color:#222;margin:14px 0 2px}
 </style>
 <section class="screen mob" id="m5">
-  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">17</span>연수원 모바일 · 결재 관리 팝업 <small>결재자 의견 · 사외교육 신청 · 외부교육 보고서 (PC 4번 화면과 동일 적용)</small></div>
+  <div class="secbar" style="margin:-22px -16px 18px"><span class="no">19</span>연수원 모바일 · 결재 관리 팝업 <small>결재자 의견 · 사외교육 신청 · 외부교육 보고서 (PC 4번 화면과 동일 적용)</small></div>
   <div class="wrap">
     <div><p class="cap cp">결재자 의견 (하단 팝업)</p><div class="pp" style="background:#fff"><div class="phh" style="height:52px;background:#0a2fb0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;color:#fff;font-size:16px;font-weight:700"><span style="width:56px;font-size:22px">←</span>결재관리<span style="width:56px;text-align:right;font-weight:400;font-size:17px">⌕ ☰</span></div>
       <div style="padding:14px 16px 10px"><div style="display:flex;text-align:center;font-size:13px;font-weight:700;border-bottom:2px solid #e5e7ec"><span style="flex:1;padding:10px;color:#0a2fb0;border-bottom:2px solid #0a2fb0;margin-bottom:-2px">결재 대기중</span><span style="flex:1;padding:10px;color:#555">결재완료</span></div>
