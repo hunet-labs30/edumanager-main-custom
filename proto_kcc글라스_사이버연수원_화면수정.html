@@ -556,10 +556,8 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
         <div>첨부파일 : <a style="color:#0a2fb0">093d5b4e9a84e5ef7ae3447075686193.pdf</a> <button class="pill" style="padding:5px 12px;font-size:11px;margin-left:4px" onclick="toast('다운로드 (시연)')">다운로드 ⤓</button></div></div>
       <div style="padding:20px 10px 26px;font-size:13px;color:#444;line-height:1.8;border-bottom:1px solid #999">
         <div style="font-size:12px;color:#777;margin-bottom:12px">교육기간 2026-10-20 ~ 2026-10-21 · 교육시간 16시간 · 교육기관명 한국유리협회 · 교육장소 서울</div>
-        <div class="viewer">
-          <div class="pg" id="pgbox">전파교육 자료 1페이지</div>
-          <div class="ctl"><span onclick="pg(-1)">◀</span><span id="pgn">1 of 3</span><span onclick="pg(1)">▶</span><span onclick="toast('전체 화면 (시연)')" title="전체 화면">⛶</span></div></div>
-        <div class="note-mk" style="margin:8px 0 0">첨부파일 바로보기(가능한 경우 제공): 가로형 문서는 기본으로, 세로형 문서는 좌우 여백을 두어 보여줍니다. 미리보기가 불가한 형식은 다운로드만 제공합니다.</div></div>
+        <div style="min-height:80px;color:#555">(본문 내용 영역)</div>
+        <div class="note-mk" style="margin:8px 0 0">첨부파일은 바로보기를 제공하지 않고 다운로드로만 확인합니다. (개발 불가)</div></div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:nowrap;gap:8px;margin:36px 0 6px">
         <div style="white-space:nowrap"><button class="pill" style="border-color:#999">이전 ←</button><button class="pill" style="border-color:#999">다음 →</button><button class="pill" style="background:#0a2fb0;border-color:#0a2fb0;color:#fff" onclick="go('c5')">목록 ☰</button></div>
         <div style="white-space:nowrap;margin-left:auto"><button class="pill" style="border-color:#999" onclick="recm()">추천 ☆</button><button class="pill" style="border-color:#999">수정 ✎</button><button class="pill" style="background:#0a2fb0;border-color:#0a2fb0;color:#fff">삭제 🗑</button></div></div>
@@ -867,7 +865,7 @@ body.nomk .ph .dl{display:none}
       <div class="cp" style="margin-top:14px;text-align:left">댓글</div>
       <div class="li"><b style="font-size:12px">이생산 (생산본부)</b><span>자료 감사합니다.</span></div></div></div></div>
   </div>
-  <div class="note-mk" style="max-width:700px">전파교육 자료 목록, 글쓰기, 상세도 PC 화면과 동일한 항목, 용어, 안내 문구를 모바일에 적용합니다. 모바일에서의 첨부파일 바로보기 가능 여부는 개발 확인이 필요하여 이 시안은 PC와 같은 보기 영역으로 표시했습니다.</div>
+  <div class="note-mk" style="max-width:700px">전파교육 자료 목록, 글쓰기, 상세도 PC 화면과 동일한 항목, 용어, 안내 문구를 모바일에 적용합니다. 첨부파일 바로보기는 PC와 모바일 모두 제공하지 않고 다운로드만 제공합니다.</div>
 </section>
 <!-- m5 -->
 <style>
