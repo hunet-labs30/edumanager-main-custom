@@ -1,9 +1,6 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>에듀매니저 메인 프로토타입</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* Layout: 좌측 LNB(즐겨찾기) + 상단바(고객사, 검색) + 본문(브리핑·공지 / 대시보드 / 과정 추천 / 마케팅). 기존 맞춤형 프로토타입의 붉은 로고, 어두운 LNB를 따른다. */
@@ -12,10 +9,11 @@
   --blue:#1565c0; --red:#f20a08; --warn:#e65100; --ok:#2e7d32; --soft:#f2f6fc; --soft-line:#d6e2f5;
   --thumb:#e4e6ea; --c2:#8bb6ec; --c3:#c9ced6; --font:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+/* 다크모드는 메인 본문 영역에만 적용한다. 상단바, LNB, 푸터는 모드와 상관없이 그대로다. */
+@media (prefers-color-scheme: dark){.main:not([data-theme="light"]){
   --bg:#15171b; --card:#1d2026; --fg:#e6e8ec; --mute:#98a2b3; --line:#2c313a;
   --blue:#6aa6ee; --red:#ff6b66; --warn:#ffa05c; --ok:#6cc17a; --soft:#1a2433; --soft-line:#2a3b57; --thumb:#2a2f38; --c2:#3f6fb0; --c3:#4a5260; color-scheme:dark}}
-:root[data-theme="dark"]{
+.main[data-theme="dark"]{
   --bg:#15171b; --card:#1d2026; --fg:#e6e8ec; --mute:#98a2b3; --line:#2c313a;
   --blue:#6aa6ee; --red:#ff6b66; --warn:#ffa05c; --ok:#6cc17a; --soft:#1a2433; --soft-line:#2a3b57; --thumb:#2a2f38; --c2:#3f6fb0; --c3:#4a5260; color-scheme:dark}
 *{box-sizing:border-box}
@@ -64,7 +62,7 @@ ul{list-style:none;margin:0;padding:0}
 .btn{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:5px;font-size:13px}
 .btn-blue{background:var(--blue);color:#fff}.btn-gray{background:var(--line);color:var(--fg)}
 .h-link{color:var(--mute);font-size:12.5px}
-.main{padding:14px 24px 24px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.main{padding:14px 24px 24px;display:flex;flex-direction:column;gap:12px;min-width:0;background:var(--bg);color:var(--fg)}
 .tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;color:var(--mute);font-size:12px}
 .tools label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .row1{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:stretch}
@@ -278,6 +276,59 @@ body.marks .n{display:inline-flex}
 .ln .lbl{fill:var(--mute);font-size:9px}
 .ln .vl{fill:var(--fg);font-size:11px;font-weight:700}
 .ln .ax{stroke:var(--line);stroke-width:1}
+.tgl{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mute)}
+.tgl .tg{position:relative;width:38px;height:20px;border-radius:10px;background:var(--line);border:1px solid var(--soft-line);transition:background .15s}
+.tgl .tg b{position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .15s}
+.tgl.on .tg{background:var(--blue)}
+.tgl.on .tg b{transform:translateX(18px)}
+.tgl span:first-child{color:var(--fg);font-weight:700}
+.tgl.on span:first-child{color:var(--mute);font-weight:400}
+.tgl span:last-child{color:var(--mute)}
+.tgl.on span:last-child{color:var(--fg);font-weight:700}
+.cs .th{height:auto;aspect-ratio:16/9;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:12px;color:#fff}
+.cs .th .tt{font-size:15px;font-weight:700;line-height:1.35}
+.cs .th span{color:var(--fg)}
+.mk2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px;padding:12px 16px}
+.mk2-c{min-width:0}
+.mk2 h3{margin:0;font-size:13px;font-weight:700}
+.mk2-h{display:flex;gap:8px;align-items:baseline;margin-bottom:6px}.mk2-h small{color:var(--mute);font-size:11px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.chips button{font-size:11px;padding:2px 9px;border-radius:12px;border:1px solid var(--line);color:var(--mute)}
+.chips button.on{background:var(--fg);color:var(--card);border-color:var(--fg)}
+.ldl li{display:flex;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:12px;cursor:pointer}
+.ldl li:hover .t{color:var(--blue)}
+.ldl .tg2{flex:none;font-size:10px;font-weight:700;padding:1px 7px;border-radius:4px;background:var(--soft);color:var(--blue)}
+.ldl .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ldl .dd{color:var(--mute);font-size:11px;flex:none}
+.pm{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.pm-i{cursor:pointer;min-width:0;display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;align-items:start}
+.pm-b{min-width:0}
+.pm-i small{display:flex;align-items:center;gap:5px}
+.av{flex:none;width:16px;height:16px;border-radius:50%;background:var(--soft-line);color:var(--blue);font-style:normal;font-size:9px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.rm{display:inline-block;margin-top:4px;font-size:11px;color:var(--blue)}
+.thm2{width:96px;height:54px;border-radius:6px;background:var(--thumb)}
+.ldl .thm{flex:none;width:64px;height:36px;border-radius:6px;background:var(--thumb)}
+.pm-i .lb{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--blue)}
+.pm-i .lb em{font-style:normal;font-weight:400;color:var(--mute)}
+.pm-i b{display:block;font-size:12.5px;margin:3px 0 1px;line-height:1.4}
+.pm-i small{color:var(--mute);font-size:11px}
+.pm-i p{margin:4px 0 0;font-size:11.5px;color:var(--mute);line-height:1.5;height:3em;overflow:hidden;position:relative}
+.pm-i p::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1.8em;background:linear-gradient(rgba(255,255,255,0),var(--card))}
+.pm-i:hover b{color:var(--blue)}
+.bnr{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;background:#1e66c8;color:#fff;border-radius:10px;padding:14px 16px;font-size:13px;text-align:center}
+.bnr button{background:#fff;color:#1e66c8;border-radius:16px;padding:4px 14px;font-weight:700;font-size:12px}
+@media (max-width:1100px){.mk2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.pm{grid-template-columns:minmax(0,1fr)}}
+.lr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.lr-c{min-width:0;max-height:360px;overflow-y:auto;scrollbar-width:thin}
+.lr-h,.lr-r{display:grid;grid-template-columns:minmax(0,1fr) 64px 96px 84px;gap:10px;align-items:center;padding:7px 4px;font-size:13px}
+.lr-h{position:sticky;top:0;background:var(--card);font-size:11px;color:var(--mute);border-bottom:1.5px solid var(--fg);z-index:1}
+.lr-r{border-top:1px solid var(--line);cursor:pointer}
+.lr-r:hover .lr-n b{color:var(--blue)}
+.lr-n{min-width:0}.lr-n b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lr-n small{color:var(--mute);font-size:11px}
+.lr-p{display:flex;align-items:center;gap:6px}.lr-p .t{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.lr-p .t i{display:block;height:100%;background:var(--blue)}.lr-p span{width:30px;text-align:right;font-size:12px}
+.lr-h span:nth-child(2),.lr-h span:nth-child(4),.lr-r>span{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:1100px){.lr{grid-template-columns:minmax(0,1fr)}}
 /* 추천, 마케팅 */
 .tabs{display:inline-flex;gap:16px;margin-left:14px}
 .tabs button{padding-bottom:4px;color:var(--mute);font-size:13px}
@@ -288,7 +339,7 @@ body.marks .n{display:inline-flex}
 .cc{display:flex;flex-direction:column;gap:8px;cursor:pointer}
 .th{height:72px;border-radius:8px;background:var(--thumb);position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:8px}
 .th span{font-size:11px;font-weight:700;background:var(--card);border-radius:10px;padding:1px 8px}
-.cc b{font-size:13px;font-weight:500;line-height:1.4}
+.cc b{font-size:13px;font-weight:500;line-height:1.4}.cs .cc b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .cc small{color:var(--mute);font-size:11.5px}
 .cc:hover b{color:var(--blue)}
 .mk{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px}
@@ -345,8 +396,6 @@ body.marks .n{display:inline-flex}
 @media (max-width:480px){.cs,.ins{grid-template-columns:minmax(0,1fr)}.card{padding:16px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
-<body>
 
 <div class="app">
 <aside class="side" id="side" aria-label="메뉴">
@@ -374,6 +423,7 @@ body.marks .n{display:inline-flex}
   </header>
 
   <main class="main">
+    <div class="tools"><button class="tgl" type="button" id="themeBtn" role="switch" aria-checked="false" aria-label="다크모드"><span>화이트</span><i class="tg"><b></b></i><span>다크</span></button></div>
     <div class="row1">
       <section class="card" aria-labelledby="bt">
         <div class="card-h"><span class="n">1</span><h2 id="bt">Today's Briefing</h2><span class="r" id="today"></span></div>
@@ -406,12 +456,11 @@ body.marks .n{display:inline-flex}
       <div class="cs" id="cs"></div>
     </section>
 
-    <section class="card" aria-label="인사이트">
-      <div class="mk">
-        <div><h3>L&amp;D 인사이트</h3><div class="ins" id="ins"></div></div>
-        <div><h3>Today's Premium Insights</h3><div id="prem"></div></div>
-      </div>
-    </section>
+    <section class="card mk2" aria-label="인사이트">
+        <div class="mk2-c"><div class="mk2-h"><h3>L&amp;D 인사이트</h3><small>교육담당자를 위한 콘텐츠 모음</small></div><div class="chips" id="chips"></div><ul class="ldl" id="ldl"></ul></div>
+        <div class="mk2-c"><div class="mk2-h"><h3>Today's Premium Insights</h3></div><div class="pm" id="prem"></div></div>
+      </section>
+    <div class="bnr"><span>휴넷 CEO 멤버십과 리더십 저니 이용권이 포함된 <b>UX레벨업</b> 님 기업의 엔터프라이즈 멤버십 혜택을 확인하세요</span><button type="button" data-go="혜택 안내 페이지">혜택 확인 ›</button></div>
   </main>
   <div class="foot"><span>UX레벨업</span><span>영업담당 [이름]</span><span>운영담당 [이름]</span></div>
   <div class="copy">Copyright © HUNET. All Right Reserved.</div>
@@ -425,6 +474,16 @@ body.marks .n{display:inline-flex}
   var toastT;
   function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(function(){t.style.display='none'},1800)}
   document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){toast(g.getAttribute('data-go')+' 화면으로 이동합니다.')}});
+
+  /* 다크모드 / 화이트모드 */
+  (function(){
+    var root=$('.main'),btn=$('#themeBtn'),mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)');
+    function cur(){var t=root.getAttribute('data-theme');return t||(mq&&mq.matches?'dark':'light')}
+    function label(){var d=cur()==='dark';btn.setAttribute('aria-checked',d);btn.classList.toggle('on',d)}
+    try{var sv=localStorage.getItem('em-theme');if(sv==='dark'||sv==='light')root.setAttribute('data-theme',sv)}catch(e){}
+    label();
+    btn.addEventListener('click',function(){var n=cur()==='dark'?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('em-theme',n)}catch(e){}label()});
+  })();
 
   /* 영역 번호 */
   document.querySelectorAll('[data-m]').forEach(function(n){n.style.display='none'});
@@ -474,16 +533,11 @@ body.marks .n{display:inline-flex}
   var BR=[
     {t:'p',tag:'승인',n:'회원가입 승인대기 건',m:'수강생',s:'회원가입 승인',c:5,go:'회원가입 승인'},
     {t:'p',tag:'승인',n:'수강신청 승인대기 건',m:'온라인과정',s:'수강신청관리',c:7,go:'수강신청관리'},
-    {t:'p',tag:'처리',n:'수료기준 미달성 건',m:'온라인과정',s:'개인별 학습현황',c:12,go:'개인별 학습현황'},
-    {t:'p',tag:'처리',n:'결과보고 생성 건',m:'온라인과정',s:'온라인 학습결과보고서',c:2,go:'온라인 학습결과보고서'},
     {t:'p',tag:'처리',n:'교육비 미결제건',m:'온라인과정',s:'결제관리',c:3,go:'결제관리'},
-    {t:'p',tag:'처리',n:'수료기준 미달성 건',m:'온라인과정',s:'담당과정 학습현황',c:9,go:'담당과정 학습현황'},
     {t:'p',tag:'처리',n:'이수 건',m:'마이크로러닝',s:'마이크로러닝 컨텐츠 이용현황',c:6,go:'마이크로러닝 컨텐츠 이용현황'},
     {t:'p',tag:'처리',n:'신청 수',m:'오프라인과정',s:'오프라인 수강신청',c:8,go:'오프라인 수강신청'},
-    {t:'p',tag:'처리',n:'과정개설 수',m:'러닝메이커',s:'러닝메이커',c:2,go:'러닝메이커'},
     {t:'p',tag:'승인',n:'신청',m:'사외교육',s:'외부교육 개별신청 현황',c:3,go:'외부교육 개별신청 현황'},
     {t:'p',tag:'승인',n:'결과',m:'사외교육',s:'외부교육 결과보고',c:1,go:'외부교육 결과보고'},
-    {t:'p',tag:'처리',n:'과정개설 수',m:'유튜브',s:'유튜브 콘텐츠 등록',c:1,go:'유튜브 콘텐츠 등록'}
 
   ];
   BR=BR.filter(function(r){return r.c>0});
@@ -508,13 +562,8 @@ body.marks .n{display:inline-flex}
 
   /* 기간 내 진척도: 진행 기간 중인 항목, 남은 기간이 짧은 순 */
   var PG=[
-    {n:'직무 필수교육 하반기',t:'개인별 학습현황',r:'10.15 ~ 12.03',p:72,left:2,m:'미수료 180명',tot:642},
-    {n:'마케팅 직무 역량 강화 과정',t:'개인별 학습현황',r:'10.01 ~ 12.05',p:38,left:4,m:'미수료 149명',tot:240},
-    {n:'리더십 핵심역량 강화 과정',t:'개인별 학습현황',r:'11.01 ~ 12.05',p:45,left:4,m:'미수료 70명',tot:128},
     {n:'2026 교육만족도 설문',t:'설문관리',r:'11.20 ~ 12.08',p:47,left:7,m:'미응답 52명',tot:98},
-    {n:'2026 안전보건교육 상반기(사무 및 판매근로자)',t:'개인별 학습현황',r:'04.28 ~ 12.10',p:61,left:9,m:'미수료 698명',tot:1790},
     {n:'2026 하반기 리더십 역량진단',t:'역량진단',r:'11.24 ~ 12.14',p:62,left:13,m:'미참여 38명',tot:100},
-    {n:'2026 안전보건교육 하반기(사무 및 판매근로자)',t:'개인별 학습현황',r:'11.01 ~ 12.15',p:61,left:14,m:'미수료 698명',tot:1790},
     {n:'12월 리더십 특강',t:'라이브스트리밍 방송관리',r:'12.01 ~ 12.20',p:30,left:19,m:'미시청 85명',tot:121},
     {n:'2027 개인개발계획 수립',t:'연간교육계획(IDP)',r:'12.01 ~ 12.31',p:18,left:30,m:'미수립 205명',tot:250}
   ];
@@ -641,6 +690,10 @@ body.marks .n{display:inline-flex}
   function ln2(rows,nm,un,mi){var Wd=mi?300:600,H=mi?72:110,pl=14,pr=14,pt=18,pb=22,n=rows.length;var v=rows.map(function(r){return r[1]});var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v);if(mx===mn){mx=mn+1}var X=function(i){return pl+(Wd-pl-pr)*(n===1?.5:i/(n-1))};var Y=function(x){return pt+(H-pt-pb)*(1-(x-mn)/(mx-mn))};var pts=rows.map(function(r,i){return X(i)+','+Y(r[1])});var area='M'+X(0)+','+(H-pb)+' L'+pts.join(' L')+' L'+X(n-1)+','+(H-pb)+' Z';var lab='';rows.forEach(function(r,i){if(mi?(i===0||i===n-1||i===Math.floor(n/2)):(n<=7||i%2===0||i===n-1))lab+='<text x="'+X(i)+'" y="'+(H-6)+'" text-anchor="middle" class="lbl">'+r[0]+'</text>'});var last=rows[n-1];var dots=rows.map(function(r,i){return '<circle cx="'+X(i)+'" cy="'+Y(r[1])+'" r="'+(i===n-1?4:3)+'" class="dt"/><circle cx="'+X(i)+'" cy="'+Y(r[1])+'" r="12" fill="transparent" data-tip="'+TP(rows,i,nm,un)+'"/>'}).join('');return '<svg viewBox="0 0 '+Wd+' '+H+'" class="ln" role="img" aria-label="'+nm+' 추이"><path d="'+area+'" class="ar"/><polyline points="'+pts.join(' ')+'" class="pl"/>'+dots+'<text x="'+X(n-1)+'" y="'+(Y(last[1])-8)+'" text-anchor="end" class="vl">'+fmt(last[1])+(un==='%'?'%':'')+'</text>'+lab+'<line x1="'+pl+'" x2="'+(Wd-pr)+'" y1="'+(H-pb)+'" y2="'+(H-pb)+'" class="ax"/></svg>'}
   function dlp(rows,per){var n=rows.length,r=Math.round((rows[n-1][1]-rows[n-2][1])*10)/10;var cls=r>0?'up':r<0?'dn':'zr';return '<span class="dl '+cls+'">'+(r<0?'- ':'+ ')+Math.abs(r)+'%p '+per+'</span>'}
   var PER={d:'전일 대비',m:'전월 대비',y:'전년 대비'};
+  var LRN=[['2026 안전보건교육 상반기(사무 및 판매근로자)','11.01 ~ 12.15',1790,61,698],['2026 안전보건교육 하반기(사무 및 판매근로자)','11.01 ~ 12.15',1790,61,698],['직무 필수교육 하반기','10.15 ~ 12.03',642,72,180],['[전화] 비즈니스 회화_영어_중급_주3회 10분','11.03 ~ 12.31',365,79,77],['마케팅 직무 역량 강화 과정','11.01 ~ 12.05',240,38,149],['개인정보보호 법정의무교육','11.01 ~ 12.05',212,55,95],['리더십 핵심역량 강화 과정','11.01 ~ 12.05',128,45,70],['생성형 AI 업무활용 마스터 과정','11.15 ~ 12.25',96,33,64],['(왕초보도 쉽게 배우는) 나의 첫 여행 일본어','11.01 ~ 12.14',60,99,1],['신입사원 온보딩 과정','11.01 ~ 12.10',54,100,0]].sort(function(a,b){return b[2]-a[2]});
+  function lrnGroup(){var m={},o=[];LRN.forEach(function(c){var g=m[c[1]];if(!g){g=m[c[1]]={n:c[0],p:c[1],k:0,t:0,i:0};o.push(g)}g.k++;g.t+=c[2];g.i+=c[4]});return o.map(function(g){return [g.k>1?g.n+' 외 '+(g.k-1)+'개 과정':g.n,g.p,g.t,g.t?Math.round((g.t-g.i)/g.t*100):0,g.i]}).sort(function(a,b){return b[2]-a[2]})}
+  function lrnCol(rows){var h='<div class="lr-c"><div class="lr-h"><span>과정명</span><span>학습인원</span><span>수료율</span><span>미수료 인원</span></div>';rows.forEach(function(c){h+='<div class="lr-r" data-go="개인별 학습현황"><div class="lr-n"><b>'+c[0]+'</b><small>'+c[1]+'</small></div><span>'+fmt(c[2])+'명</span><div class="lr-p"><div class="t"><i style="width:'+c[3]+'%"></i></div><span>'+c[3]+'%</span></div><span>'+fmt(c[4])+'명</span></div>'});return h+'</div>'}
+  function lrnList(){var G=lrnGroup(),half=Math.ceil(G.length/2);return '<div class="w" style="grid-column:1/-1"><div class="w-h"><a data-go="개인별 학습현황">개인별 학습현황 ›</a><span class="basis">학습종료일 기준 · 학습인원 많은 순</span></div><div class="lr">'+lrnCol(G.slice(0,half))+lrnCol(G.slice(half))+'</div></div>'}
   function renderDash(){
     var l=DATA.login[st.login],a=DATA.apply[st.apply],d=DATA.done[st.done],c=CT[st.cost],rt=DATA.rate[st.rate];
     var tl_=TR.login[st.login],ta=TR.apply[st.apply],td=TR.done[st.done];
@@ -655,9 +708,9 @@ body.marks .n{display:inline-flex}
       (function(){var d=function(c,cl,ds){return '<i class="dot'+(ds?' ds':'')+'" style="background:'+cl+'"></i>'+c};var N=ta.length,tot=ta.map(function(r){return r[1]}),can=tot.map(function(v,i){return i===N-1?a[2]:Math.round(v*(.04+((i*3)%5)/100))}),wt=tot.map(function(v,i){return i===N-1?wait:Math.round(v*(.02+((i*2)%4)/100))}),ap=tot.map(function(v,i){return v-can[i]-wt[i]});return W3('수강신청 현황','수강신청 관리','신청일 기준','',kp([{l:d('총 신청','var(--blue)',1),v:fmt(a[0]),u:'건',d:dlt(ta,PER[st.apply])},{l:d('승인','var(--ok)'),v:fmt(a[1]),u:'건'},{l:d('승인 대기','var(--warn)'),v:fmt(wait),u:'건'},{l:d('반려/취소','var(--c3)'),v:fmt(a[2]),u:'건'}]),mcombo(ta.map(function(r){return r[0]}),{n:'총 신청',c:'var(--blue)',v:tot},[{n:'승인',c:'var(--ok)',v:ap},{n:'승인 대기',c:'var(--warn)',v:wt},{n:'반려/취소',c:'var(--c3)',v:can}],'건'))})()+
       W3('교육비','교육비','온라인 · 당월 학습 시작일 기준','',kp([{l:'교육비용',v:fmt(c.cost),u:'원',d:dlt(MT,'전월 대비')},{l:'환급 예상금액',v:fmt(c.refund),u:'원'},{l:'신청 과정수',v:fmt(c.course),u:'개'},{l:'신청 임직원',v:fmt(c.emp),u:'명'},{l:'신청수',v:fmt(c.cnt),u:'건'}]),mbar(MT,'교육비','만원'))+
       W3('수료 건수','학습수료현황',(st.done==='m'?'12월':'2026년')+' 기준 · 학습시작일 기준','',kp([{l:'수료',v:fmt(d[0]),u:'명',d:dlt(DONEM,'전월 대비')},{l:'미수료',v:fmt(d[1]),u:'명'},{l:'총 학습자',v:fmt(d[0]+d[1]),u:'명'}]),mbar(DONEM,'수료','명'))+
-      W3('수료율','학습수료현황',(st.done==='m'?'12월':'2026년')+' 기준 · 학습시작일 기준','',kp([{l:'수료율',v:rtd[rtd.length-1][1],u:'%',d:dlp(rtd,st.done==='m'?'직전월 대비':'전년 대비')},{l:'총 과정',v:st.done==='m'?'42':'318',u:'개'}]),ln2(rtd,'수료율','%'));
+      W3('수료율','학습수료현황',(st.done==='m'?'12월':'2026년')+' 기준 · 학습시작일 기준','',kp([{l:'수료율',v:rtd[rtd.length-1][1],u:'%',d:dlp(rtd,st.done==='m'?'직전월 대비':'전년 대비')},{l:'총 과정',v:st.done==='m'?'42':'318',u:'개'}]),ln2(rtd,'수료율','%'))+lrnList();
   }
-  var TOPC=[['AI 업무 활용 입문',48,1920000],['신임 팀장 첫 90일',41,2870000],['리더십 코칭 실전 과정',37,2590000],['데이터 기반 의사결정',29,1740000],['생성형 AI 보고서 작성',24,1200000]];
+  var TOPC=[['AI 업무 활용 입문: 보고서, 이메일, 회의록 작성에 생성형 AI를 바로 적용하는 실무 입문 과정',48,1920000],['신임 팀장 첫 90일 리더십 전환 실전 가이드: 팀 목표 설정부터 1:1 면담, 성과관리, 팀원 동기부여까지 단계별로 배우는 입문 과정',41,2870000],['리더십 코칭 실전 과정: 구성원의 성장을 이끄는 질문과 피드백 기술을 사례 중심으로 익히는 팀장 필수 과정',37,2590000],['데이터 기반 의사결정',29,1740000],['생성형 AI 보고서 작성',24,1200000]];
   function topw(){var mx=TOPC[0][1];var h='<div class="w"><div class="w-h"><a data-go="수강신청 관리">신청 상위 과정 ›</a><span class="basis">온라인 · 당월 신청일 기준</span></div><div class="tp-h"><span></span><span>과정명</span><span></span><span>신청수</span><span>신청금액</span></div><ul class="tp">';TOPC.forEach(function(c,i){h+='<li data-tip="'+c[0]+'&#10;신청 '+fmt(c[1])+'건&#10;신청금액 '+fmt(c[2])+'원"><span class="rk">'+(i+1)+'</span><span class="nm">'+c[0]+'</span><span class="br"><i style="width:'+(c[1]/mx*100)+'%"></i></span><span class="ct">'+fmt(c[1])+'건</span><span class="am">'+fmt(c[2])+'원</span></li>'});return h+'</ul></div>'}
   var tipEl=$('#tip');
   function tipMove(e){var w=tipEl.offsetWidth,h=tipEl.offsetHeight,x=e.clientX+14,y=e.clientY-h-12;if(x+w>window.innerWidth-8)x=e.clientX-w-14;if(y<8)y=e.clientY+18;tipEl.style.left=x+'px';tipEl.style.top=y+'px'}
@@ -672,17 +725,20 @@ body.marks .n{display:inline-flex}
   var pg=0;
   function renderCs(){
     var list=CS,pages=Math.ceil(list.length/4);var box=$('#cs');box.innerHTML='';
-    list.slice(pg*4,pg*4+4).forEach(function(c){var d=document.createElement('div');d.className='cc';d.innerHTML='<div class="th"><span></span></div><b></b><small></small>';d.querySelector('span').textContent=c[0];d.querySelector('b').textContent=c[1];d.querySelector('small').textContent=c[2];d.addEventListener('click',function(){toast('과정 상세 화면으로 이동합니다.')});box.appendChild(d)});
+    list.slice(pg*4,pg*4+4).forEach(function(c){var d=document.createElement('div');d.className='cc';d.innerHTML='<div class="th"><span></span><div class="tt"></div></div><b></b>';d.querySelector('span').textContent=c[0];d.querySelector('.tt').textContent=c[2];d.querySelector('.th').style.background=['#0f6b5c','#2a3c9c','#c24a1a','#5a2b2b'][list.indexOf(c)%4];d.querySelector('b').textContent=c[1];d.addEventListener('click',function(){toast('과정 상세 화면으로 이동합니다.')});box.appendChild(d)});
     $('#pg').textContent=(pg+1)+' / '+pages;
   }
   $('#prev').addEventListener('click',function(){var p=Math.ceil(CS.length/4);pg=(pg-1+p)%p;renderCs()});
   $('#next').addEventListener('click',function(){var p=Math.ceil(CS.length/4);pg=(pg+1)%p;renderCs()});
   renderCs();
-  /* L&D 인사이트, Premium Insights */
-  [['세미나','HR 트렌드 세미나 2027'],['휴넷TV','리더가 알아야 할 AI 활용'],['뉴스레터','12월 L&D 뉴스레터'],['리포트','2026 교육담당자 리포트']].forEach(function(x){var d=document.createElement('div');d.className='cc';d.innerHTML='<div class="th"><span></span></div><b></b>';d.querySelector('span').textContent=x[0];d.querySelector('b').textContent=x[1];d.addEventListener('click',function(){toast(x[0]+' 화면으로 이동합니다.')});$('#ins').appendChild(d)});
-  [['휴넷 CEO 멤버십','경영 인사이트를 매주 만나는 멤버십'],['리더십 저니','리더의 단계별 성장 프로그램']].forEach(function(x){var d=document.createElement('div');d.className='pr';d.innerHTML='<div class="th"></div><div><b></b><small></small></div>';d.querySelector('b').textContent=x[0];d.querySelector('small').textContent=x[1];d.addEventListener('click',function(){toast(x[0]+' 화면으로 이동합니다.')});$('#prem').appendChild(d)});
+  /* L&D 인사이트(목록형, 비중 낮춤), Premium Insights(텍스트형, 비중 낮춤) */
+  var LD=[['휴넷TV','AI 시대에 창의력이 중요한 이유는 따로있습니다','2026-11-09'],['세미나','[L&Deep-R] AI 시대를 이끌어갈 핵심 역량! 준비되셨나요?','2026-11-05'],['휴넷TV','조직문화가 성과가 되는 순간 | 휴넷 CEO 인사이트','2026-11-02'],['뉴스레터','[L&Deep-R] AI 활용률 88%인데, 성과는 왜 6%에 그쳤을까?','2026-11-01'],['리포트','2026 교육담당자 리포트','2026-10-28']];
+  var ldTag='전체',TCOL={'세미나':'linear-gradient(135deg,#3b4cca,#6a7be0)','휴넷TV':'linear-gradient(135deg,#c2410c,#f08a4b)','뉴스레터':'linear-gradient(135deg,#0f766e,#4cb8ad)','리포트':'linear-gradient(135deg,#6d28d9,#a78bfa)'};
+  function renderLd(){var cb=$('#chips');cb.innerHTML='';['전체','세미나','휴넷TV','뉴스레터','리포트'].forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=(t==='전체'?'':'#')+t;if(t===ldTag)b.className='on';b.addEventListener('click',function(){ldTag=t;renderLd()});cb.appendChild(b)});
+    var ul=$('#ldl');ul.innerHTML='';LD.filter(function(x){return ldTag==='전체'||x[0]===ldTag}).forEach(function(x){var li=document.createElement('li');li.innerHTML='<span class="thm"></span><span class="tg2"></span><span class="t"></span><span class="dd"></span>';li.children[0].style.background=TCOL[x[0]]||'#556';li.children[1].textContent=x[0];li.children[2].textContent=x[1];li.children[3].textContent=x[2];li.addEventListener('click',function(){toast(x[0]+' 상세 화면으로 이동합니다.')});ul.appendChild(li)})}
+  renderLd();
+  [['휴넷 CEO 멤버십','혁신의 서사, 거인의 어깨 위에 올라서라','전영수 교수 · 한양대학교 국제학대학원','신화에서도, 예술에서도 새로운 시대로 넘어가기 위해서는 세대 갈등의 서사가 필요하다. 피카소와 괴테 같은 예술의 혁신가도 기존 체계를 부정하고, 그 위에 새로운 질서를 창조했다. AI가 모든 것을 대체하며, 인간은 스스로 질문하는 법을 잃어가는 지금, 진정한 혁신은 거인의 어깨 위에 올라서 주체적인 질문을 던지는 자가 완성할 수 있을 것이다.'],['리더십 저니','세대를 넘어서는 리더십 언어','정연주 코치 · 리박스 컨설팅','세대에 대한 논의는 다양하지만, 사회학에서는 특정 시기 동안 태어난 사람들로 정의합니다. 사회적, 경제적, 정치적 사건들을 동일한 나이 대에 경험하고, 이러한 것이 그들의 가치관과 세계관에 영향을 미쳐 사고 방식과 행동 양식이 만들어진다는 설명입니다. 특히 라이프사이클 관점에서 정체성이나 사회를 보는 눈이 생기는 시기를 주목해야 합니다.']].forEach(function(x){var d=document.createElement('div');d.className='pm-i';d.innerHTML='<div class="thm2"></div><div class="pm-b"><div class="lb"><span></span><em>자세히보기 ›</em></div><b></b><small><i class="av"></i><span></span></small><p></p><span class="rm">Read more ›</span></div>';d.querySelector('.thm2').style.background=x[0]==='휴넷 CEO 멤버십'?'linear-gradient(135deg,#1f2937,#6b7280)':'linear-gradient(135deg,#9a3412,#fdba74)';d.querySelector('.lb span').textContent=x[0];d.querySelector('b').textContent=x[1];d.querySelector('small span').textContent=x[2];d.querySelector('.av').textContent=x[2].charAt(0);d.querySelector('p').textContent=x[3];d.addEventListener('click',function(){toast(x[0]+' 화면으로 이동합니다.')});$('#prem').appendChild(d)});
 })();
 </script>
 
-</body>
-</html>
+</body></html>
