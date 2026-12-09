@@ -46,6 +46,8 @@ body:not(.nomk) .gone-after{display:none}
 body.nomk .mk,body.nomk .note-mk{display:none!important}
 .mk{display:inline-block;background:#ffc000;color:#222;font-size:11px;font-weight:700;padding:1px 6px;border-radius:2px;margin:0 4px;vertical-align:middle;font-family:"Malgun Gothic",sans-serif;font-style:normal;letter-spacing:0}
 .mk.del{background:#e60012;color:#fff}
+.mk.new2{background:#7b3fe4;color:#fff}
+.edu .frm[data-st]::before{outline:0}
 .note-mk{background:#fff7d6;border:1px dashed #d9a400;color:#6b5200;font-size:12px;padding:8px 12px;margin:14px auto;max-width:1000px;border-radius:3px;font-family:"Malgun Gothic",sans-serif}
 .delbox{border:1px dashed #b5b9c2;background:repeating-linear-gradient(45deg,#fafafa,#fafafa 8px,#f0f0f0 8px,#f0f0f0 16px);color:#8a8f99;text-align:center;padding:12px;font-size:12px}
 body.nomk .delbox{display:none}
@@ -92,6 +94,8 @@ body.nomk .delbox{display:none}
 .edu .ed .tb{background:#f5f5f5;border-bottom:1px solid #ddd;padding:7px 10px;font-size:11px;color:#777;line-height:2}
 .edu .ed textarea{display:block;width:100%;border:0;padding:12px;font:inherit;font-size:12.5px;min-height:190px;resize:vertical;outline:0;line-height:1.7}
 .edu .ed .ft{background:#f0f0f0;height:22px;border-top:1px solid #ddd}
+.edu .ed.sm textarea{min-height:84px}
+.edu .gd{font-weight:700;font-size:13.5px;color:#0a2fb0;margin:0 0 6px}
 .edu .drop{border:1px dashed #aaa;text-align:center;padding:16px;font-size:12px;color:#777}
 .edu .btns{text-align:center;margin-top:34px}
 .edu .pill{display:inline-block;border-radius:22px;padding:11px 22px;font:inherit;font-size:12.5px;cursor:pointer;border:1px solid #ccc;background:#fff;color:#333;margin:0 2px}
@@ -328,11 +332,11 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
       <h3>교육기관 정보</h3>
       <table class="g"><tr><th>교육기관명<span class="req">*</span></th><th>교육장소<span class="req">*</span></th><th>교육 URL</th></tr><tr><td><input type="text" style="width:100%"></td><td><input type="text" style="width:100%"></td><td>https:// <input type="text" style="width:130px"></td></tr></table>
       <h3>교육내용</h3>
-      <div class="frm"><div class="r"><label>교육내용</label><div><div class="ed"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea></textarea><div class="ft"></div></div></div></div>
-        <div class="r"><label>교육 신청 목적<span class="req">*</span> <span class="mk">항목명 변경</span><br><span style="font-size:10.5px;color:#aaa">(기존: 교육목적)</span></label><div><div style="font-weight:700;font-size:12px;margin:0 0 6px">1. 해당 교육 수강이 필요한 이유를 구체적으로 작성해 주세요.</div><div class="ed"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea id="purpose"></textarea><div class="ft"></div></div>
-          <div style="font-weight:700;font-size:12px;margin:14px 0 6px">2. 교육 이수 후 교육 내용을 참고하거나 적용할 업무/과제를 구체적으로 작성해 주세요.</div>
-          <div class="ed"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea id="purpose2"></textarea><div class="ft"></div></div>
-          <div class="note-mk" style="margin:6px 0 0">기존의 한 입력란("1. 직무역량 향상 관점", "2. 조직성과 창출 기여 관점" 소제목 구분)을 입력란 2개로 분리합니다. 각 입력란은 별도로 저장되며, 결과보고 사전 작성 내용, 상급자 팝업, 에듀매니저에서도 1번, 2번으로 나뉘어 보입니다.</div></div></div>
+      <div class="frm"><div class="r"><label>교육내용 <span class="mk new2">교육내용 입력 영역(에디터) 높이를 현행보다 줄여서 제공합니다. (고객사 요청: 길게 쓰지 않는 영역이라 공간을 줄이고 작성 부담을 낮춤)</span></label><div><div class="ed sm"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea></textarea><div class="ft"></div></div></div></div>
+        <div class="r"><label>교육 신청 목적<span class="req">*</span> <span class="mk">항목명 변경</span><br><span style="font-size:10.5px;color:#aaa">(기존: 교육목적)</span></label><div><div class="gd">1. 해당 교육 수강이 필요한 이유를 구체적으로 작성해 주세요. <span class="mk new2">안내 강조</span><span class="mk new2">교육 신청 목적 1번 입력 영역(에디터) 높이를 현행보다 줄여서 제공합니다. (고객사 요청: 길게 쓰지 않는 영역이라 공간을 줄이고 작성 부담을 낮춤)</span></div><div class="ed sm"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea id="purpose"></textarea><div class="ft"></div></div>
+          <div class="gd" style="margin-top:14px">2. 교육 이수 후 교육 내용을 참고하거나 적용할 업무/과제를 구체적으로 작성해 주세요. <span class="mk new2">안내 강조</span><span class="mk new2">교육 신청 목적 2번 입력 영역(에디터) 높이를 현행보다 줄여서 제공합니다. (고객사 요청: 길게 쓰지 않는 영역이라 공간을 줄이고 작성 부담을 낮춤)</span></div>
+          <div class="ed sm"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea id="purpose2"></textarea><div class="ft"></div></div>
+          <div class="note-mk" style="margin:6px 0 0">기존의 한 입력란("1. 직무역량 향상 관점", "2. 조직성과 창출 기여 관점" 소제목 구분)을 입력란 2개로 분리합니다. 각 입력란은 별도로 저장되며, 결과보고 사전 작성 내용, 상급자 팝업, 에듀매니저에서도 1번, 2번으로 나뉘어 보입니다. 안내 문구는 굵게 강조하고, 교육내용과 1번, 2번 입력 영역은 현행보다 작게 제공합니다. <span class="mk new2">입력 영역 축소</span></div></div></div>
         <div class="r"><label>첨부파일</label><div><div class="drop">찾아보기</div></div></div></div>
       <h3 style="margin-top:6px">결재단계 등록 <span class="red">※ 인사팀 결재단계 추가 불필요 / 부서 결재 후 인사팀 최종 확인 시 완료</span><span class="mk">문구 변경</span><span style="margin-left:auto"><button class="sbtn">결재등록</button></span></h3>
       <table class="g" style="margin-bottom:6px"><tr><th>결재단계</th><th>결재유형</th><th>이름</th><th>직급</th><th>부서</th></tr><tr><td colspan="5">검색된 데이터가 없습니다.</td></tr></table>
@@ -352,10 +356,10 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
     <div class="ct">
       <h2 style="margin:0 0 18px;font-size:20px">결재관리</h2>
       <div style="border:1px solid #ddd;border-radius:14px;padding:16px 22px;margin-bottom:24px;font-size:12px;color:#666;line-height:2.4">교육시작일 <select><option>2026</option></select> <select><option>전체</option></select> &nbsp; 교육유형 <select><option>전체</option><option>온라인과정</option><option>독서통신</option><option>도서학습</option><option>오프라인</option><option>외부교육</option><option>사외과정신청</option><option>사외과정보고서</option></select> &nbsp; 과정분류 <select><option>분류선택</option></select><br>팀원검색 <select><option>이름</option><option>사번</option><option>부서명</option></select> <input type="text" style="width:55%" placeholder="검색어를 입력해주세요."> <button class="sbtn" style="background:#555">검색</button></div>
-      <div class="note-mk" style="margin-top:0">안내 문구는 모든 내용을 항상 노출합니다. 의견 항목명은 신청 화면의 교육 신청 목적 항목명과 별도 내용입니다. (고객사 확정)</div>
+      <div class="note-mk" style="margin-top:0">안내 문구는 모든 내용을 항상 노출합니다. 안내 문구에는 승인 시 결재 의견 기재 요청이 포함되지만, 의견 입력 필수 검증은 추가하지 않습니다. (고객사 확정)</div>
       <h3>결재 대기중인 수강신청 현황</h3>
       <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:10px">
-        <div style="color:#e60012;font-size:11.5px;line-height:1.6">※ 사외교육의 경우 결재권자는 품의 결재 시 <span style="background:#ffe3e3">교육 대상자가 교육 신청 시</span> 작성한 교육 목적을 필히 확인하여<br>&nbsp;&nbsp;'직무역량향상', '조직성과 창출 기여' 두 가지 관점에서 상신 의견 등록에 승인 / 반려 의견 기술 <span class="mk">문구 변경</span><br><span style="color:#aaa">(기존: 교육참가자가 작성한 교육 목적을 필히 확인하여)</span></div>
+        <div style="color:#e60012;font-size:11.5px;line-height:1.6">※ 사외교육 결재 시 결재권자는 참가자의 교육목적과 수강 필요성을 철저히 검증해 주시기 바라며,<br>&nbsp;&nbsp;&nbsp;&nbsp;승인 시에는 ① 교육 수강 필요 사유, ② 교육 후 현업 적용을 위해 지시·관리할 과제를<br>&nbsp;&nbsp;&nbsp;&nbsp;결재 의견에 반드시 기재 후 승인 혹은 반려해 주시기 바랍니다.<br>※ 교육과 관련 없는 상투적이거나 무성의한 답변의 경우, 결재권자 승인 후에도 인사팀 확인 후 최종 반려될 수 있습니다. <span class="mk new2">문구 변경</span><br><span style="color:#aaa">(기존: 교육 대상자가 교육 신청 시 작성한 교육 목적을 필히 확인하여 '직무역량향상', '조직성과 창출 기여' 두 가지 관점에서 상신 의견 등록에 승인 / 반려 의견 기술)</span></div>
         <div style="display:flex;gap:6px"><select><option>승인</option><option>반려</option></select><button class="sbtn">확인</button></div></div>
       <table class="g" style="margin-bottom:10px"><tr><th style="width:36px"></th><th>이름<br>(아이디)</th><th>부서</th><th>과정명</th><th>결재단계</th><th>신청일</th><th>처리</th></tr>
         <tr><td><input type="checkbox"></td><td style="color:#2674c9">홍길동<br><span style="color:#999;font-size:11px">(hong01)</span></td><td>생산기술팀</td><td style="text-align:left"><span style="background:#6f8fb5;color:#fff;border-radius:9px;padding:2px 8px;font-size:10px">외부교육과정신청</span><br><u style="color:#222">구조 및 응급처치 교육</u><br><span style="color:#999;font-size:11px">· 학습기간 : 2026-11-18 ~ 2026-11-18</span></td><td><button class="pill" style="padding:5px 12px;font-size:11px">확인</button></td><td>2026-11-16</td><td><button class="sbtn">승인</button> <button class="pill" style="padding:5px 10px;font-size:11px">반려</button></td></tr>
@@ -368,8 +372,8 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
   <div class="pop on" id="p3"><div class="pn">
     <div class="t"><span>결재자 의견</span><span style="cursor:pointer;color:#222" onclick="closePop('p3')">✕</span></div>
     <div style="background:#fff2f2;border:1px dashed #e66;padding:8px;font-size:11.5px;line-height:1.6;margin-bottom:10px;color:#333">본 교육은 회사의 비용 지원으로 운영됩니다.<br>조직책임자께서는 대상자에게 꼭 필요한 교육인지 면밀히 검토하신 후, 구체적인 결재 의견을 작성해 주시기 바랍니다. <span class="mk">신규</span><div style="margin-top:8px;color:#e60012">※ 교육 내용과 무관하거나 형식적인 사유로 기재된 경우 부득이하게 반려될 수 있습니다.<br>(반려 예시: 단순 '승인', '도움이 될 것 같음', 모든 교육에 동일한 사유를 복사하여 붙여넣은 경우 등) <span class="mk">신규</span></div></div>
-    <div class="q">1. 직무역량향상 관점 <span class="ex">(교육 대상자의 수강 필요 사유)</span><span class="mk">설명 추가</span></div><textarea placeholder="-"></textarea>
-    <div class="q">2. 조직성과창출 관점 <span class="ex">(교육 이수 후 현업에 적용하길 기대하는 업무 및 연계 과제)</span><span class="mk">설명 추가</span></div><textarea placeholder="-"></textarea>
+    <div class="q">1. 교육참가자가 교육 수강이 필요한 사유 <span class="mk new2">항목명 변경</span><div style="font-size:10px;color:#aaa">(기존: 직무역량향상 관점)</div></div><textarea placeholder="-"></textarea>
+    <div class="q">2. 교육 후 현업 적용을 위해 조직책임자로서 지시·관리할 업무 혹은 과제 <span class="mk new2">항목명 변경</span><div style="font-size:10px;color:#aaa">(기존: 조직성과창출 관점)</div></div><textarea placeholder="-"></textarea>
         <div style="text-align:center"><button class="pill" onclick="closePop('p3')">닫기</button></div>
   </div></div>
   <div class="pop on" id="p3a"><div class="pn" style="width:560px">
@@ -449,17 +453,19 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
       <h3>조직 내 전파교육</h3>
       <div class="frm"><div class="r"><label>전파교육 시간</label><div><input type="text" style="width:100%"></div></div><div class="r"><label>전파교육 장소</label><div><input type="text" style="width:100%"></div></div><div class="r"><label>전파교육 참석자</label><div><input type="text" style="width:100%"></div></div></div>
       <h3>교육내용</h3>
-      <div class="frm"><div class="r"><label>교육내용<span class="req">*</span></label><div><div style="color:#0a2fb0;font-size:11.5px;margin-bottom:4px">업무에 활용할 교육내용을 구체적으로 작성해 주세요. <span class="mk">안내 변경</span></div><div class="ed"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea id="rcontent"></textarea><div class="ft"></div></div></div></div>
+      <div class="frm"><div class="r"><label>교육내용<span class="req">*</span></label><div><div class="gd" style="margin-bottom:4px">업무에 활용할 교육내용을 구체적으로 작성해 주세요. <span class="mk new2">안내 변경·강조</span><span class="mk new2">결과보고 교육내용 입력 영역(에디터) 높이를 현행보다 줄여서 제공합니다. (고객사 요청: 길게 쓰지 않는 영역이라 공간을 줄이고 작성 부담을 낮춤)</span></div><div class="ed sm"><div class="tb">문단 ▾ | 글꼴 ▾ | 크기 ▾ | ≡ ≡ ≡ ≡ &nbsp; A ▾ B I U S ⛓ ☰ ❝ ▣ ⊞ Ω</div><textarea id="rcontent"></textarea><div class="ft"></div></div></div></div>
         <div class="r"><label>교육소감 <span class="mk del">삭제</span></label><div><div class="delbox">교육소감 입력란 삭제</div></div></div>
         <div class="r"><label>첨부파일 <span class="mk">다시 활성화</span></label><div><div style="color:#e60012;font-weight:700;font-size:11.5px;line-height:1.6;margin-bottom:6px">첨부 : 교육 수료증(이수증), 전파교육 실시 사진, 전파교육 자료<br>&nbsp;&nbsp;&nbsp;(*3개 자료 모두 첨부하여 결과보고서 작성 완료 시, 인사팀 검토 후 교육시간 인정) <span class="mk">안내 추가</span></div><div class="drop">찾아보기</div></div></div></div>
       <div class="frm" style="margin-top:-20px"><div class="r"><label>수료 여부 · 교육 만족도 · 업무 활용도 <span class="mk del">삭제</span></label><div><div class="delbox">선택 항목 삭제 (아래 교육 활용도 보고로 대체)</div></div></div></div>
 
+      <div id="rptwrap">
       <h3>교육 활용도 보고 <span class="mk">신규 (삭제한 영역에 제시)</span></h3>
       <div class="note-mk" style="margin:0 0 10px;max-width:none" id="reqtxt"></div>
       <div class="frm">
         <div class="r"><label>해당 교육 수강이 필요한 이유<br>사전 작성 내용</label><div style="font-size:12.5px;line-height:1.7">수입 시 서류 및 세관 검사 PROCESS 스터디</div></div>
         <div class="r"><label>교육 이수 후 교육 내용을 참고하거나<br>적용할 업무/과제<br>사전 작성 내용</label><div style="font-size:12.5px;line-height:1.7">인도네시아 유리 수입 시 인보이스 금액 오기입 방지</div></div>
       </div>
+      <div class="note-mk" style="margin:0 0 10px;max-width:none">신청 건과 연결된 경우 두 항목에는 신청자가 신청 시 작성한 내용이 그대로 표시됩니다. <span class="mk new2">신청 내용 그대로 표시</span></div>
       <div class="note-mk" style="margin:0 0 10px;max-width:none">신청 건 없이 교육결과보고 메뉴에서 직접 작성하는 경우에는 위 두 항목을 읽기 전용 값 대신 입력란으로 제공하여 직접 입력할 수 있습니다.</div>
       <div class="frm" id="t1">
         <div class="r" style="align-items:flex-start"><label>실제 활용 수준<span class="req">*</span><br><span style="font-size:10.5px;color:#aaa">(하나만 선택)</span></label><div>
@@ -482,8 +488,9 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
           <label class="ro"><input type="radio" name="why" value="5"> <b>기타 사유</b> <span>직접 입력</span><input type="text" id="whytxt2" style="width:100%;margin-top:6px"></label></div></div>
         <div class="note-mk" style="margin:8px 0 0;max-width:none">1번에서 '미활용' 선택 시 작성합니다.</div>
       </div>
+      </div>
       <div class="err" id="err"></div>
-      <div class="note-mk" style="margin:10px 0 0;max-width:none">법정교육을 선택하면 활용도 보고 전체가 비활성화되며 작성하지 않아도 제출할 수 있습니다. 교육내용 입력은 필수이며(고객사 확정), 일반교육은 1번이 필수이고 선택에 따라 2번(3개 항목 모두 필수) 또는 3번(사유 필수)이 활성화됩니다. 1번 선택을 바꾸면 맞지 않는 하위 입력은 초기화됩니다.</div>
+      <div class="note-mk" style="margin:10px 0 0;max-width:none">법정교육을 선택하면 교육 활용도 보고 영역 전체가 노출되지 않으며 작성하지 않아도 제출할 수 있습니다. 교육내용 입력은 필수이며(고객사 확정), 일반교육은 1번이 필수이고 선택에 따라 2번(3개 항목 모두 필수) 또는 3번(사유 필수)이 노출됩니다. 선택하지 않은 쪽은 노출하지 않으며, 1번 선택을 바꾸면 맞지 않는 하위 입력은 초기화됩니다. <span class="mk new2">활용 수준에 따라 노출/미노출</span></div>
       <div class="btns"><button class="pill">임시저장</button><button class="pill bl" onclick="submitReport()">제출 ▣</button></div>
     </div>
   </div>
@@ -659,7 +666,7 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
       <table class="f"><tr><th>*교육명</th><td><input type="text" style="width:96%"></td></tr><tr><th>교육분류 <span class="mk">고정</span></th><td>사외-직무역량개발<div style="font-size:11px;color:#aaa;margin-top:3px">(기존: 사내/사외, 직무역량개발/자기개발 4개 중 선택)</div></td></tr>
         <tr><th>*교육기간</th><td><input type="text" style="width:90px"> ~ <input type="text" style="width:90px"></td></tr><tr><th>*교육시간</th><td><input type="text" style="width:60px"> 시간</td></tr><tr><th>*교육비용</th><td><input type="text" style="width:90px"> 원</td></tr>
         <tr><th>*교육기관명</th><td><input type="text" style="width:96%"></td></tr><tr><th>교육 URL</th><td>http:// <input type="text" style="width:60%"></td></tr><tr><th>교육장소</th><td><input type="text" style="width:260px"></td></tr>
-        <tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부 · 비환급/환급)</div></th><td><label><input type="radio" name="gbl"> 법정교육</label> &nbsp; <label><input type="radio" name="gbl" checked> 일반교육</label></td></tr>
+        <tr><th>법정교육 여부 <span class="mk">항목명 변경</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 고용보험 환급여부 · 비환급/환급)</div></th><td><label><input type="radio" name="gbl" onchange="gCalc()"> 법정교육</label> &nbsp; <label><input type="radio" name="gbl" checked onchange="gCalc()"> 일반교육</label></td></tr>
         <tr><th>*인정시간 <span class="mk">이수학점 대체</span><div style="font-weight:400;font-size:11px;color:#aaa">(기존: 이수학점)</div></th><td><input type="text" style="width:90px"> 시간</td></tr></table>
       <div class="note-mk" style="max-width:none">교육분류는 사외-직무역량개발로 고정하고, 이수학점은 삭제하고 인정시간으로 통일하며, 교육기관 전화번호는 삭제합니다.</div>
       <h5>조직 내 전파교육</h5>
@@ -668,18 +675,18 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
       <table class="f"><tr><th>*교육내용 <span class="mk">필수</span></th><td><div class="edi"><div class="tb">돋움 ▾ 9pt ▾ 가 가 가 가 ≡ ≡ ≡ ☰ ☷ ❝ URL ▣</div><textarea placeholder="업무에 활용할 교육내용을 구체적으로 작성해 주세요."></textarea><div class="ft">⇕ 입력창 크기 조절 &nbsp; Editor | HTML | TEXT</div></div></td></tr>
         <tr><th>교육목적 <span class="mk del">삭제</span><div style="font-weight:400;font-size:11px;color:#aaa">(연수원 교육소감 입력 내용)</div></th><td><div class="delbox">교육목적(교육소감) 입력란 삭제</div></td></tr>
         <tr><th>첨부파일 <span class="mk">다시 활성화</span></th><td><div style="color:#e60012;font-weight:700;font-size:11.5px;line-height:1.6;margin-bottom:6px">첨부 : 교육 수료증(이수증), 전파교육 실시 사진, 전파교육 자료<br>&nbsp;&nbsp;&nbsp;(*3개 자료 모두 첨부하여 결과보고서 작성 완료 시, 인사팀 검토 후 교육시간 인정) <span class="mk">안내 추가</span></div><button class="sbt" style="background:#ddd">Select...</button><div style="font-size:11px;color:#777;margin-top:6px">(업로드 용량제한 10MB)</div></td></tr></table>
-      <h5>교육 활용도 보고 <span class="mk">신규</span></h5>
-      <table class="f">
+      <h5 id="gh5">교육 활용도 보고 <span class="mk">신규</span></h5>
+      <table class="f" id="gtab">
         <tr><th>해당 교육 수강이 필요한 이유<br>사전 작성 내용</th><td><textarea style="width:96%;height:44px"></textarea><div class="note-mk" style="margin:6px 0 0">신청 없이 직접 등록하므로 사전 작성 두 항목도 입력란으로 제공합니다. (연수원에서 메뉴로 바로 작성할 때와 같은 규칙)</div></td></tr>
         <tr><th>교육 이수 후 교육 내용을 참고하거나<br>적용할 업무/과제<br>사전 작성 내용</th><td><textarea style="width:96%;height:44px"></textarea></td></tr>
         <tr><th>*실제 활용 수준 <span style="font-weight:400;color:#aaa">(하나만 선택)</span></th><td>
-          <label style="display:block;padding:5px 0"><input type="radio" name="glv"> <b>직접 적용</b> <span style="color:#777">현재 수행 중인 업무, 프로세스, 산출물 등에 직접 반영</span></label><label style="display:block;padding:5px 0"><input type="radio" name="glv"> <b>업무 참고</b> <span style="color:#777">트렌드 분석, 신규 업무 기획안 작성 등의 구체적 참고 자료로 활용</span></label><label style="display:block;padding:5px 0"><input type="radio" name="glv"> <b>미활용</b> <span style="color:#777">현업에 적용하거나 참고하지 않음</span></label></td></tr>
+          <label style="display:block;padding:5px 0"><input type="radio" name="glv" value="a" onchange="gCalc()"> <b>직접 적용</b> <span style="color:#777">현재 수행 중인 업무, 프로세스, 산출물 등에 직접 반영</span></label><label style="display:block;padding:5px 0"><input type="radio" name="glv" value="b" onchange="gCalc()"> <b>업무 참고</b> <span style="color:#777">트렌드 분석, 신규 업무 기획안 작성 등의 구체적 참고 자료로 활용</span></label><label style="display:block;padding:5px 0"><input type="radio" name="glv" value="c" onchange="gCalc()"> <b>미활용</b> <span style="color:#777">현업에 적용하거나 참고하지 않음</span></label></td></tr>
         <tr><th>적용/참고 업무</th><td><input type="text" style="width:96%" placeholder="예: 인도네시아 유리 수입 프로세스 개선안"></td></tr>
         <tr><th>적용/참고 내용</th><td><input type="text" style="width:96%" placeholder="예: 교육에서 배운 A지표를 기획안 작성 시 벤치마킹 지표로 참고함"></td></tr>
         <tr><th>성과 및 변화</th><td><input type="text" style="width:96%" placeholder="예: 인보이스 오기입 0건 달성, 관련 리서치 소요 시간 20% 단축"></td></tr>
         <tr><th>미활용 사유 <span style="font-weight:400;color:#aaa">(하나만 선택)</span></th><td>
           <label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>업무 상황 변동</b> <span style="color:#777">적용 예정이었던 프로젝트나 업무가 지연되거나 취소됨</span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>환경적 제약</b> <span style="color:#777">적용을 시도했으나, 예산/인프라/권한 등 조직 제약으로 적용 불가</span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>교육 내용 불일치</b> <span style="color:#777">실제 교육 내용이 사전 커리큘럼 및 예측한 내용과 달라 적용 불가</span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>향후 활용 예정</b> <span style="color:#777">구체적으로 언제, 어떤 업무에 적용할 예정인지 기재 &nbsp;<input type="text" style="width:40%"></span></label><label style="display:block;padding:5px 0"><input type="radio" name="gwh"> <b>기타 사유</b> <span style="color:#777">직접 입력 &nbsp;<input type="text" style="width:55%"></span></label></td></tr></table>
-      <div class="note-mk" style="max-width:none">활용도 보고의 활성·필수 조건은 연수원 결과보고와 같습니다. 법정교육을 선택하면 활용도 보고는 작성하지 않아도 등록할 수 있습니다.</div>
+      <div class="note-mk" style="max-width:none">활용도 보고의 노출·필수 조건은 연수원 결과보고와 같습니다. 법정교육을 선택하면 교육 활용도 보고 영역 전체가 노출되지 않으며, 일반교육은 활용 수준 선택에 따라 해당 항목만 노출됩니다. <span class="mk new2">활용 수준에 따라 노출/미노출</span></div>
       <h5>참석자 <span class="mk">필수</span></h5>
       <table class="f"><tr><th>*참석자</th><td><button class="sbt">참석자 선택/추가</button> <span style="color:#777;font-size:12px">한 명 이상 선택해야 등록할 수 있습니다. 선택하지 않으면 안내 후 등록되지 않습니다.</span><table class="l" style="margin-top:8px"><thead><tr><th>이름</th><th>아이디</th><th>사번</th><th>부서</th><th>관리</th></tr></thead><tbody><tr><td colspan="5" style="color:#999">선택된 참석자가 없습니다.</td></tr></tbody></table></td></tr></table>
       <div style="text-align:center;margin:16px 0"><button class="sbt red" onclick="toast('등록되었습니다. (시연)')">신청하기</button> <button class="sbt" style="padding:9px 18px">목록</button></div>
@@ -711,7 +718,7 @@ document.getElementById('mhwrap').innerHTML='<p class="cap">변경 전 <span cla
         <tr><th>교육만족도 <span class="mk del">삭제</span></th><td><div class="delbox">교육만족도 선택 삭제 (기존 값 : 매우만족)</div></td></tr>
         <tr><th>업무활용도 <span class="mk del">삭제</span></th><td><div class="delbox">업무활용도 선택 삭제 (기존 값 : 높음)</div></td></tr>
         </table>
-      <h5>교육 활용도 보고 <span class="mk">신규</span></h5>
+      <h5 id="ah5">교육 활용도 보고 <span class="mk">신규</span></h5>
       <table class="f" id="atab">
         <tr><th>해당 교육 수강이 필요한 이유<br>사전 작성 내용</th><td>수입 시 서류 및 세관 검사 PROCESS 스터디</td></tr>
         <tr><th>교육 이수 후 교육 내용을 참고하거나<br>적용할 업무/과제<br>사전 작성 내용</th><td>인도네시아 유리 수입 시 인보이스 금액 오기입 방지</td></tr>
@@ -813,7 +820,7 @@ body.nomk .ph .dl{display:none}
     <div class="mr"><span class="t">교육소감 <span class="mk del">삭제</span></span><div class="dl">입력란 삭제</div></div>
     <div class="mr"><span class="t">첨부파일 <span class="mk">다시 활성화</span></span><div style="color:#e60012;font-weight:700;font-size:11px;line-height:1.6;margin-bottom:4px">첨부 : 교육 수료증(이수증), 전파교육 실시 사진, 전파교육 자료<br>(*3개 자료 모두 첨부하여 결과보고서 작성 완료 시, 인사팀 검토 후 교육시간 인정)</div><input type="text" placeholder="찾아보기"></div>
     <div class="mr"><span class="t">수료 여부 · 교육 만족도 · 업무 활용도 <span class="mk del">삭제</span></span><div class="dl">선택 항목 삭제 (아래 교육 활용도 보고로 대체)</div></div>
-    <h4>교육 활용도 보고 <span class="mk">신규</span></h4>
+    <h4 id="mh4">교육 활용도 보고 <span class="mk">신규</span></h4>
     <div id="mrep">
     <div class="mr"><span class="t">해당 교육 수강이 필요한 이유 사전 작성 내용</span><div style="font-size:12px">수입 시 서류 및 세관 검사 PROCESS 스터디</div></div>
     <div class="mr"><span class="t">교육 이수 후 교육 내용을 참고하거나 적용할 업무/과제 사전 작성 내용</span><div style="font-size:12px">인도네시아 유리 수입 시 인보이스 금액 오기입 방지</div></div>
@@ -828,7 +835,7 @@ body.nomk .ph .dl{display:none}
       <label class="ro2"><input type="radio" name="mwh"> <b>향후 활용 예정</b><input type="text" style="margin-top:4px"></label><label class="ro2"><input type="radio" name="mwh"> <b>기타 사유</b><input type="text" style="margin-top:4px"></label></div>
     </div>
     <div class="bt"><button>임시저장</button><button class="bl">제출</button></div></div></div></div></div>
-  <div class="note-mk" style="max-width:700px">PC 교육결과보고 화면과 같은 변경(법정교육 여부, 교육소감·수료 여부·만족도·업무 활용도 삭제, 교육 활용도 보고 신설, 활성/필수 처리 조건)을 모바일에도 동일하게 적용합니다. 법정교육을 선택하면 활용도 보고 전체가 비활성화되고, 일반교육은 1번 선택에 따라 2번 또는 3번이 활성화됩니다.</div>
+  <div class="note-mk" style="max-width:700px">PC 교육결과보고 화면과 같은 변경(법정교육 여부, 교육소감·수료 여부·만족도·업무 활용도 삭제, 교육 활용도 보고 신설, 활성/필수 처리 조건)을 모바일에도 동일하게 적용합니다. 법정교육을 선택하면 교육 활용도 보고 영역 전체가 노출되지 않고, 일반교육은 1번 선택에 따라 2번 또는 3번만 노출됩니다.</div>
   <div class="note-mk" style="max-width:700px">모바일 결과보고 화면에는 PC에 없는 "신청학점" 입력이 있습니다. 노출 조건은 개발 확인이 필요하여 이 시안에는 표시하지 않았습니다.</div>
 </section>
 
@@ -888,8 +895,8 @@ body.nomk .ph .dl{display:none}
       <div style="border-top:1px solid #d9dce2;border-radius:18px 18px 0 0;box-shadow:0 -6px 16px rgba(0,0,0,.08);padding:18px 16px 18px;background:#fff">
       <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid #e5e7ec"><span style="font-size:19px;font-weight:700;color:#333">결재자 의견</span><span style="font-size:22px;color:#444">✕</span></div>
       <div class="nb2" style="margin-top:12px">본 교육은 회사의 비용 지원으로 운영됩니다.<br>조직책임자께서는 대상자에게 꼭 필요한 교육인지 면밀히 검토하신 후, 구체적인 결재 의견을 작성해 주시기 바랍니다. <span class="mk">신규</span><div style="margin-top:8px;color:#e60012">※ 교육 내용과 무관하거나 형식적인 사유로 기재된 경우 부득이하게 반려될 수 있습니다.<br>(반려 예시: 단순 '승인', '도움이 될 것 같음', 모든 교육에 동일한 사유를 복사하여 붙여넣은 경우 등) <span class="mk">신규</span></div></div>
-      <div style="font-size:11px;color:#444;margin:12px 0 5px">1.직무역량향상 관점 <span class="mk">설명 추가</span><span style="display:block;color:#0a2fb0">(교육 대상자의 수강 필요 사유)</span></div><textarea placeholder="10자 이상 의견을 작성해주세요." style="height:64px"></textarea>
-      <div style="font-size:11px;color:#444;margin:10px 0 5px">2.조직성과창출 관점 <span class="mk">설명 추가</span><span style="display:block;color:#0a2fb0">(교육 이수 후 현업에 적용하길 기대하는 업무 및 연계 과제)</span></div><textarea placeholder="10자 이상 의견을 작성해주세요." style="height:64px"></textarea>
+      <div style="font-size:11px;color:#444;margin:12px 0 5px">1. 교육참가자가 교육 수강이 필요한 사유 <span class="mk new2">항목명 변경</span></div><textarea placeholder="10자 이상 의견을 작성해주세요." style="height:64px"></textarea>
+      <div style="font-size:11px;color:#444;margin:10px 0 5px">2. 교육 후 현업 적용을 위해 조직책임자로서 지시·관리할 업무 혹은 과제 <span class="mk new2">항목명 변경</span></div><textarea placeholder="10자 이상 의견을 작성해주세요." style="height:64px"></textarea>
       <div style="background:#0a2fb0;color:#fff;text-align:center;border-radius:6px;padding:14px;font-size:14px;font-weight:700;margin-top:14px">등록</div></div></div></div>
     <div><p class="cap cp">사외교육 신청 (상급자 확인)</p><div class="pp"><div class="ptt"><span>사외교육 신청</span><span>✕</span></div><div class="pbd">
       <h5>신청자 정보</h5><div class="rw"><span class="k">이름</span><span class="v">KCC글라스</span></div><div class="rw"><span class="k">사번</span><span class="v">22500000</span></div><div class="rw"><span class="k">부서</span><span class="v">생산기술팀</span></div>
@@ -915,9 +922,8 @@ body.nomk .ph .dl{display:none}
 </section>
 <script>
 function mcalc(){const g=document.querySelector('input[name=mlg2]:checked').value==='legal';const lv=(document.querySelector('input[name=mlv]:checked')||{}).value;
- const rep=document.getElementById('mrep');rep.style.opacity=g?.4:1;rep.querySelectorAll('input').forEach(i=>i.disabled=g);
- const t2=document.getElementById('mt2'),t3=document.getElementById('mt3');
- [[t2,lv==='a'||lv==='b'],[t3,lv==='c']].forEach(([el,on])=>{el.style.opacity=(!g&&on)?1:.4;el.querySelectorAll('input').forEach(i=>i.disabled=g||!on)})}
+ document.getElementById('mh4').style.display=g?'none':'';document.getElementById('mrep').style.display=g?'none':'';
+ document.getElementById('mt2').style.display=(lv==='a'||lv==='b')?'':'none';document.getElementById('mt3').style.display=lv==='c'?'':'none'}
 mcalc();
 </script>
 
@@ -946,8 +952,7 @@ function calc(){
   if(lv!==lastLv){pf.forEach(p=>p.value='');why.forEach(w=>w.checked=false);w1.value='';w2.value='';lastLv=lv}
   const pOn=lv==='a'||lv==='b', wOn=lv==='c';
   pf.forEach(p=>p.disabled=!pOn); why.forEach(w=>w.disabled=!wOn); w1.disabled=!wOn; w2.disabled=!wOn;
-  $('#t2').classList.toggle('dis',!pOn); $('#t3').classList.toggle('dis',!wOn); $('#t1').classList.toggle('dis',legal);
-  $('#t2').querySelectorAll('tr:not(.h)').forEach(r=>r.classList.toggle('dis',!pOn)); $('#t3').querySelectorAll('tr:not(.h)').forEach(r=>r.classList.toggle('dis',!wOn)); $('#t1').querySelectorAll('tr:not(.h)').forEach(r=>r.classList.toggle('dis',legal));
+  $('#rptwrap').style.display=legal?'none':''; $('#t2').style.display=pOn?'':'none'; $('#t3').style.display=wOn?'':'none';
   $('#reqtxt').textContent=legal?'법정교육은 활용도 보고를 작성하지 않아도 제출할 수 있습니다.':'일반교육은 활용도 보고를 작성해야 제출할 수 있습니다.';
   $('#err').style.display='none';
 }
@@ -976,9 +981,19 @@ function admCalc(){
   if(v!==window._alv){pf.forEach(p=>p.value='');whs.forEach(w=>w.checked=false);t1.value='';t2.value='';window._alv=v}
   const pOn=v==='a'||v==='b', wOn=v==='c';
   pf.forEach(p=>p.disabled=!pOn); whs.forEach(w=>w.disabled=!wOn); t1.disabled=!wOn; t2.disabled=!wOn;
-  document.getElementById('atab').querySelectorAll('tr').forEach((r,k)=>{if(k>=3)r.style.opacity=legal?.45:((k>=3&&k<=5&&!pOn)||(k===6&&!wOn)?.45:1)});
+  document.getElementById('ah5').style.display=legal?'none':'';document.getElementById('atab').style.display=legal?'none':'';
+  document.getElementById('atab').querySelectorAll('tr').forEach((r,k)=>{if(k>=3)r.style.display=((k>=3&&k<=5&&pOn)||(k===6&&wOn))?'':'none'});
 }
 document.querySelectorAll('input[name=alv]').forEach(r=>r.onchange=admCalc);
+admCalc();
+function gCalc(){
+  const legal=document.querySelectorAll('input[name=gbl]')[0].checked, c=document.querySelector('input[name=glv]:checked'), v=c?c.value:null;
+  if(v!==window._glv){document.querySelectorAll('#gtab input[type=text]').forEach(i=>i.value='');document.querySelectorAll('input[name=gwh]').forEach(i=>i.checked=false);window._glv=v}
+  const pOn=v==='a'||v==='b', wOn=v==='c';
+  document.getElementById('gh5').style.display=legal?'none':'';document.getElementById('gtab').style.display=legal?'none':'';
+  document.getElementById('gtab').querySelectorAll('tr').forEach((r,k)=>{if(k>=3)r.style.display=((k>=3&&k<=5&&pOn)||(k===6&&wOn))?'':'none'});
+}
+document.querySelectorAll('input[name=glv]').forEach(r=>r.checked=false);gCalc();
 window._alv='a';admCalc();
 
 // 전파교육 목록
@@ -1039,15 +1054,22 @@ function addC(){const v=$('#cin').value.trim();if(!v){toast('의견 내용을 �
   const capAfter=s=>[...document.querySelectorAll('#'+s+' p.cap')].find(e=>/변경 후/.test(e.textContent));
   put('c1',2,capAfter('c1'));
   put('c1b',1,capAfter('c1b'));
-  put('c2',1,fe('c2','label',/^교육 신청 목적/));
-  const h2=fe('c2','h3',/결재단계 등록/);put('c2',2,h2,h2&&h2.querySelector('span[style*="margin-left:auto"]'));
-  put('c3',1,document.querySelector('#p3 .t span'));
-  put('c3',2,fe('c3','h3',/결재 완료인 수강신청 현황/));
-  put('c3',3,fe('c3','h3',/^교육 활용도 보고/));
-  put('c4',2,fe('c4','h3',/^교육 활용도 보고/));
-  put('c4',3,fe('c4','label',/^적용\/참고 업무/));
-  put('c4',4,fe('c4','label',/^미활용 사유/));
-  put('c4',5,fe('c4','label',/^실제 활용 수준/));
+  /* c2는 내용으로 찾아서 옮김 */
+  (function(){const f=(re)=>[...document.querySelectorAll('#c2 .nb-wrap')].find(w=>re.test(w.querySelector('.nb-pop').textContent));
+    const l=fe('c2','label',/^교육 신청 목적/),w1=f(/기존의 한 입력란/);if(w1&&l){w1.classList.remove('blk');w1.style.margin='0 4px';l.appendChild(w1)}
+    const h2=fe('c2','h3',/결재단계 등록/),w2=f(/기존 문구: 인사팀/);if(w2&&h2){w2.classList.remove('blk');w2.style.margin='0 4px';const b=h2.querySelector('span[style*="margin-left:auto"]');if(b)h2.insertBefore(w2,b);else h2.appendChild(w2)}})();
+  /* 번호가 아니라 설명 내용으로 찾아서 옮김 (설명이 추가·삭제되어도 위치가 어긋나지 않도록) */
+  const wb=(scr,re)=>[...document.querySelectorAll('#'+scr+' .nb-wrap')].find(w=>re.test(w.querySelector('.nb-pop').textContent));
+  function put2(w,target){if(!w||!target)return;w.classList.remove('blk');w.style.margin='0 4px';target.appendChild(w)}
+  put2(wb('c7',/바로보기를 제공하지 않고/),[...document.querySelectorAll('#c7 div')].find(d=>d.firstChild&&d.firstChild.nodeType===3&&/^첨부파일 :/.test(d.firstChild.textContent.trim())));
+  put2(wb('c3',/안내 문구는 모든 내용을 항상 노출/),document.querySelector('#c3 div[style*="e60012"]'));
+  put2(wb('c3',/아래 두 상세 화면/),fe('c3','h3',/결재 완료인 수강신청 현황/));
+  put2(wb('c3',/신청자가 선택한 활용 수준에 따라/),fe('c3','h3',/^교육 활용도 보고/));
+  put2(document.getElementById('reqtxt').closest('.nb-wrap'),fe('c4','h3',/^교육 활용도 보고/));
+  put2(wb('c4',/신청 건과 연결된 경우/),fe('c4','label',/^해당 교육 수강이 필요한 이유/));
+  put2(wb('c4',/신청 건 없이 교육결과보고/),fe('c4','label',/^교육 이수 후 교육 내용을/));
+  put2(wb('c4',/1번에서 '직접 적용'/),fe('c4','label',/^적용\/참고 업무/));
+  put2(wb('c4',/1번에서 '미활용'/),fe('c4','label',/^미활용 사유/));
   put('c5',2,fe('c5','th',/^부서명/));
   (function(){const w=wrapOf('c7',1),v=document.querySelector('#c7 .viewer');if(w&&v){v.style.position='relative';w.classList.remove('blk');w.style.cssText='position:absolute;right:8px;top:6px;margin:0;z-index:5';v.appendChild(w)}})();
   put('a1',2,fe('a1','h4',/^커뮤니티 관리/));
