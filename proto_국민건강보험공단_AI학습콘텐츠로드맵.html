@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+:root{--lab:160px;--bh:84px}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:Pretendard,"Noto Sans KR",sans-serif;color:#171719;background:#fff;letter-spacing:-0.3px}
@@ -21,7 +22,7 @@ a{color:inherit}
 .cat{font:600 14px/1.4 Pretendard,"Noto Sans KR",sans-serif;border-radius:999px;border:1px solid #E1E2E4;background:#fff;color:#171719;cursor:pointer;min-height:44px;padding:8px 12px}
 .cat-on{background:#0066FF;border-color:#0066FF;color:#fff}
 /* PC */
-#pc{max-width:1280px;margin:0 auto;padding:40px;display:flex;flex-direction:column;gap:24px}
+#pc{display:none;max-width:1280px;margin:0 auto;padding:40px;flex-direction:column;gap:24px}
 #pc h1{font-size:28px;line-height:1.4;font-weight:700}
 .row2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:stretch}
 .n5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -29,7 +30,7 @@ a{color:inherit}
 .cell{min-width:0;overflow:hidden;display:flex;transition:visibility 0s}
 .cell>*{flex:1;min-width:0;margin-left:8px}
 .cell-off{visibility:hidden;transition:visibility 0s .4s}
-.bx{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;height:84px;overflow:hidden;padding:10px 12px;border-radius:8px;border:1px solid #E1E2E4;background:#F7F7F8;color:#171719;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
+.bx{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;height:var(--bh);overflow:hidden;padding:10px 12px;border-radius:8px;border:1px solid #E1E2E4;background:#F7F7F8;color:#171719;font-size:13px;line-height:1.4;text-align:center;text-decoration:none}
 .bx-a{background:#EAF2FF;border-color:#99C2FF}
 .bx-n{background:#fff;border:1.5px solid #0066FF}
 a.bx:hover{border-color:#0066FF}
@@ -39,7 +40,7 @@ a.bx:hover{border-color:#0066FF}
 .st-a{background:#0066FF}
 .rows{display:flex;flex-direction:column;gap:8px;min-width:0}
 /* MO */
-#mo{width:100%;max-width:390px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:28px}
+#mo{width:100%;max-width:640px;margin:0 auto;padding:24px 16px 40px;display:flex;flex-direction:column;gap:28px}
 #mo h1{font-size:22px;line-height:1.4;font-weight:700}
 #mo h2{font-size:18px;line-height:1.4;font-weight:700}
 .tabs{position:sticky;top:0;z-index:10;background:#fff;margin:-8px -16px;padding:8px 16px;border-bottom:1px solid #EAEBEC;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -58,31 +59,29 @@ a.bx:hover{border-color:#0066FF}
 .hl .li{background:#F5F9FF}
 .grpm{display:flex;flex-direction:column;gap:20px}
 .sec{display:flex;flex-direction:column;gap:4px}
-/* 화면 전환 */
-body[data-view="pc"] #mo{display:none}
-body[data-view="mo"] #pc{display:none}
-body[data-view="mo"]{background:#F2F3F5}
-body[data-view="mo"] #mo{background:#fff;box-shadow:0 0 0 1px #E1E2E4;min-height:100vh}
-.vs{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;gap:4px;background:#171719;padding:4px;border-radius:999px}
-.vs button{border:0;border-radius:999px;background:transparent;color:#fff;font:600 13px/1 Pretendard,"Noto Sans KR",sans-serif;padding:10px 16px;cursor:pointer;min-height:36px}
-.vs button[aria-pressed="true"]{background:#0066FF}
-@media (max-width:767px){.vs{display:none}}
+/* 반응형 */
+@media (min-width:1024px){#pc{display:flex}#mo{display:none}}
+@media (min-width:1024px) and (max-width:1279px){
+:root{--lab:130px;--bh:104px}
+#pc{padding:32px 24px;gap:20px}
+.row2{grid-template-columns:80px minmax(0,1fr);gap:12px}
+.bx{font-size:12.5px;padding:8px}
+}
+@media (max-width:1023px){body{background:#F2F3F5}#mo{background:#fff;min-height:100vh}}
+@media (min-width:640px) and (max-width:1023px){#mo{box-shadow:0 0 0 1px #E1E2E4}}
 </style>
 </head>
-<body data-view="pc">
+<body>
 <main id="pc" aria-label="AI 교육 콘텐츠 로드맵 PC"></main>
 <main id="mo" aria-label="AI 교육 콘텐츠 로드맵 MO"></main>
-<div class="vs" role="group" aria-label="화면 보기">
-<button type="button" data-v="pc" aria-pressed="true">PC 화면</button>
-<button type="button" data-v="mo" aria-pressed="false">MO 화면</button>
-</div>
+
 <script>
 const DATA = {"nhis": ["[nhis]AI공통역량향상과정 (202609)", "[nhis]공무원을 위한 챗GPT 활용방법(202505)", "[nhis]ChatGPT로 일잘러 되기(202505)", "[nhis]데이터 리터러시 (202505)", "[nhis]이야기로 배우는 빅데이터 및 데이터 리터러시 (202505)"], "nhisUrls": ["", "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP11428&cpCd=hunet", "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP11427&cpCd=hunet", "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP11429&cpCd=hunet", ""], "rows": [{"key": "개념·인식", "g": "ai", "boxes": [{"s": "b", "n": "AI 101을 위한 AI 리터러시", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP85873&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "b", "n": "[GPT 산업전망] ChatGPT가 궁극의 혁신이라 불리는 이유", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP78596&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[이제는 알아야 할_AI] 두근두근 인공지능 개념편", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP69657&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[AIder College] AI 전쟁의 흐름을 읽으면, 미래가 보인다", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22214&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "능력·한계 판단", "g": "ai", "boxes": [{"s": "b", "n": "챗GPT가 가져온 인공지능의 미래", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP77592&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "b", "n": "[휴넷X정재승] ChatGPT혁명, AI시대에서 살아남는 질문력", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP78878&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=758"}, {"s": "a", "n": "생성AI Moment", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP11443&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "AI 도입 이후, 직장내 새로운 업무 풍경과 해석", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32377&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "작동·데이터 이해", "g": "ai", "boxes": [{"s": "b", "n": "[AIder College] 데이터를 알면, AI가 쉬워집니다", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22219&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "b", "n": "[AIder College] 생성형 AI를 제대로 다루는 핵심 원리 강의", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22216&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[이제는 알아야 할_AI Plus] 두근두근 인공지능 실습편", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP69658&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[AIder College] AI 학습모델을 알면 모든 게 보인다", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22213&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "활용·상호작용", "g": "ai", "boxes": [{"s": "b", "n": "AI 퍼스트 시대에 필요한 질문 전략", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP87908&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=758"}, {"s": "b", "n": "[H Pick+셀] 김덕진의 AI 시대의 생각법", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP28482&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "프롬프트 엔지니어링의 핵심, ‘좋은 질문’에 집중하라!", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP00400&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=850"}, {"s": "a", "n": "일잘러를 위한 AI 활용 공공기관 문서 작성 한 번에 끝내기", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP20562&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=755"}]}, {"key": "결과 평가·검증", "g": "ai", "boxes": [{"s": "b", "n": "[일머리스쿨] AI로 완성하는 일잘러의 보고서", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP25494&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=756"}, {"s": "b", "n": "[AI X 의사결정] 실무자를 위한 AI 결과물 검증하기", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32373&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[AX의 정석-실무편] 감을 잃은 직장인, AI로 무결점 보고서 만들기", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22199&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=755"}, {"s": "a", "n": "같은 AI, 왜 내 답만 별로일까? 결과물을 바꾸는 질문의 기술", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32307&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=758"}]}, {"key": "안전·윤리·책임", "g": "ai", "boxes": [{"s": "b", "n": "AI가 바꾼 보안의 룰, 지금 알아야 할 것들", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22868&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "b", "n": "[AIder College] 생성형 AI 시대, 윤리는 선택이 아니라 생존입니다", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22217&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[AIxHuman] 인공지능에 윤리를 더하다", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP80593&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=864"}, {"s": "a", "n": "[AI직무융합] 생성형 AI 시대의 기업 데이터 보안 전략", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32364&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "팀장·관리자", "g": "lead", "boxes": [{"s": "b", "n": "AI 리더십 : 창의력과 데이터가 만나는 리더십의 미래", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP00068&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=726"}, {"s": "b", "n": "리더의 업무 생산성 향상을 위한 생성형 AI 완전정복", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP13198&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "리더의 조직관리를 위한 생성형 AI 활용 완전정복", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP14273&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[리더의 AI 워크북] 설계하라 - 업무 구조화 6단계 프롬프팅", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP25328&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "기획·전략", "g": "job", "boxes": [{"s": "b", "n": "[AX의 정석-도입전략편] AI전환이라고요? 뭐부터 해야 하는 거죠?", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP22200&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=712"}, {"s": "b", "n": "[AI 직무 페르소나] AI로 기획자의 노하우를 훔치다", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32997&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[AI직무융합] 생성형 AI, 분석부터 결론까지 컨설턴트처럼 전략보고서 쓰기", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32368&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[직무별 AI 콕] 프로젝트관리 6단계 업무별 프롬프트 작성원리", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP31220&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "사무행정", "g": "job", "boxes": [{"s": "b", "n": "스마트한 문서작성, 한컴AI X 어시스턴트 (한글 2024편)", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP30508&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=752"}, {"s": "b", "n": "[SMART WORK ORDER] 기획/사무 AI 업무 자동화 시스템", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32357&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[칼퇴요정] ChatGPT로 퇴근이 빨라지는 엑셀 업무 자동화", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP28469&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "회사가 원하는 효율적인 AI 활용 - 회의 준비부터 기록까지", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP23064&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "경영지원 (인사·재무·총무)", "g": "job", "boxes": [{"s": "b", "n": "ChatGPT가 바꿔놓은 AI 시대 HR 업무 혁명", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLSP89150&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=720"}, {"s": "b", "n": "[직무별 AI 콕] 총무 6단계 업무별 프롬프트 작성원리", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP31221&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[직무별 AI 콕] 인사 6단계 업무별 프롬프트 작성원리", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP25128&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[직무별 AI 콕] 회계·재무 6단계 업무별 프롬프트 작성원리", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP30517&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "홍보·마케팅", "g": "job", "boxes": [{"s": "b", "n": "[마케팅 아카이브] 생성형 AI를 활용한 뉴미디어 마케팅", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP23078&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=718"}, {"s": "b", "n": "클릭을 부르는 카피라이팅 (feat. ChatGPT)", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP07274&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=718"}, {"s": "a", "n": "[직무별 AI 콕] 홍보 6단계 업무별 프롬프트 작성원리", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP31219&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "[SMART WORK ORDER] 마케팅/콘텐츠 AI 업무 자동화 시스템", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32358&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "데이터 분석", "g": "job", "boxes": [{"s": "b", "n": "말해봐, ChatGPT가 다 해줄게. 데이터 분석", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP23160&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=754"}, {"s": "b", "n": "[칼퇴요정] ChatGPT로 야근 없는 엑셀 데이터 분석", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP28468&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "처음이지만 AI로 전문가처럼 - ChatGPT만 있으면 나도 데이터 분석가", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP23129&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=754"}, {"s": "a", "n": "구조화 프롬프트로 완성하는 고품질 데이터 분석 기법과 엑셀 업무 자동화", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP29720&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}, {"key": "전산·IT", "g": "job", "boxes": [{"s": "b", "n": "Next Level 기획자 : AI 서비스 기획의 기술", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP23071&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "b", "n": "[직무별 AI 콕] S/W 개발 6단계 업무별 프롬프트 작성원리", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP25123&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "파이썬으로 만드는 AI Agentic 어플리케이션 (feat. LangChain)", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP14271&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}, {"s": "a", "n": "AI 엔지니어가 알려주는 안전한 에이전트 구축 & 프롬프트 공격 방어 가이드", "u": "https://nhis.hunet.co.kr/Edu/Online/Detail?processType2=&processCd=HLAP32979&processYear=2027&processTerm=5001&cpCd=hunet&categoryNo=848"}]}]};
 const NAMES = {ai:'AI 리터러시', lead:'리더십', job:'직무 특화'};
 const ARROW = '<svg class="ar" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8C8E94" stroke-width="1.6" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>';
 let stage = 'all', cat = '';
 const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-const colsFor = () => '160px ' + (stage!=='adv'?'1fr 1fr':'0fr 0fr') + ' ' + (stage!=='basic'?'1fr 1fr':'0fr 0fr');
+const colsFor = () => 'var(--lab) ' + (stage!=='adv'?'1fr 1fr':'0fr 0fr') + ' ' + (stage!=='basic'?'1fr 1fr':'0fr 0fr');
 
 /* ---------- PC ---------- */
 function pcBox(b, extra){
@@ -183,15 +182,7 @@ function syncMO(){
 }
 
 function sync(){ syncPC(); syncMO(); }
-function setView(v){
-  document.body.dataset.view = v;
-  document.querySelectorAll('.vs button').forEach(b=>b.setAttribute('aria-pressed', b.dataset.v===v));
-}
-document.querySelectorAll('.vs button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
 buildPC(); buildMO(); sync();
-const mq = window.matchMedia('(max-width:767px)');
-setView(mq.matches ? 'mo' : 'pc');
-mq.addEventListener('change', e=>setView(e.matches ? 'mo' : 'pc'));
 </script>
 </body>
 </html>
