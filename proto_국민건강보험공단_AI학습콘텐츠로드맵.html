@@ -29,6 +29,8 @@ a{color:inherit}
 #pc{display:none;max-width:1280px;margin:0 auto;padding:40px;flex-direction:column;gap:24px}
 #pc h1{font-size:28px;line-height:1.4;font-weight:700}
 .row2{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:stretch}
+.gn{display:grid;grid-template-columns:var(--lab) minmax(0,1fr);align-items:stretch}
+.gn .n5{margin-left:8px}
 .n5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .gr{display:grid;transition:grid-template-columns .4s ease;align-items:stretch}
 .cell{min-width:0;overflow:hidden;display:flex;transition:visibility 0s}
@@ -100,12 +102,13 @@ function pcBox(b, extra){
              : '<div class="'+cls+'">'+esc(b.n)+'<span class="soon">업데이트 예정</span></div>';
 }
 function buildPC(){
-  let h = '<h1>AI 교육 콘텐츠 로드맵</h1>';
-  h += '<div class="row2"><div class="grp grp-n">공단<br>특화</div><div class="n5">';
+  let nh = '<div class="gn" data-key="공단특화"><button type="button" class="cat" aria-pressed="false">공단특화</button><div class="n5">';
   DATA.nhis.forEach((t,i)=>{ const u=(DATA.nhisUrls||[])[i];
-    h += u ? '<a class="bx bx-n" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>'
-           : '<div class="bx bx-n">'+esc(t)+'<span class="soon">링크 URL 확인 필요</span></div>'; });
-  h += '</div></div>';
+    nh += u ? '<a class="bx" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>'
+           : '<div class="bx">'+esc(t)+'<span class="soon">링크 URL 확인 필요</span></div>'; });
+  nh += '</div></div>';
+  let h = '<h1>AI 교육 콘텐츠 로드맵</h1>';
+
   h += '<div class="row2" style="align-items:center"><div class="grp">카테고리</div><div class="gtabs">'
      + GRPS.map(g=>'<button type="button" class="gt" data-g="'+g[0]+'" aria-pressed="false">'+g[1]+'</button>').join('')
      + '</div></div>';
@@ -115,7 +118,7 @@ function buildPC(){
      + '<div class="cell" data-col="a" style="grid-column:4 / span 2"><button type="button" class="st st-a" id="stA" aria-pressed="false">AX 역량 심화</button></div>'
      + '</div></div>';
   ['ai','lead','job'].forEach(g=>{
-    h += '<div class="row2" data-g="'+g+'"><div class="grp">'+NAMES[g]+'</div><div class="rows">';
+    h += '<div class="row2" data-g="'+g+'"><div class="grp">'+NAMES[g]+'</div><div class="rows">'+(g==='job'?nh:'');
     DATA.rows.filter(r=>r.g===g).forEach(r=>{
       h += '<div class="gr" data-key="'+esc(r.key)+'"><button type="button" class="cat" aria-pressed="false">'+esc(r.key)+'</button>';
       r.boxes.forEach(b=>{ h += '<div class="cell" data-col="'+b.s+'">'+pcBox(b)+'</div>'; });
@@ -129,7 +132,7 @@ function buildPC(){
   pc.querySelectorAll('.gt').forEach(btn=>{
     btn.onclick = ()=>{ grp = btn.dataset.g; cat = ''; sync(); };
   });
-  pc.querySelectorAll('.gr[data-key] .cat').forEach(btn=>{
+  pc.querySelectorAll('[data-key] .cat').forEach(btn=>{
     btn.onclick = ()=>{ const k = btn.parentElement.dataset.key; cat = cat===k?'':k; sync(); };
   });
 }
@@ -144,7 +147,7 @@ function syncPC(){
   });
   document.getElementById('stB').setAttribute('aria-pressed', stage==='basic');
   document.getElementById('stA').setAttribute('aria-pressed', stage==='adv');
-  document.querySelectorAll('#pc .gr[data-key]').forEach(row=>{
+  document.querySelectorAll('#pc [data-key]').forEach(row=>{
     const sel = cat===row.dataset.key;
     row.classList.toggle('dim', cat!=='' && !sel);
     row.querySelector('.cat').classList.toggle('cat-on', sel);
@@ -164,13 +167,14 @@ function buildMO(){
     + '<div class="tabs"><div class="gtabs" style="grid-column:1 / -1">'
     + GRPS.map(g=>'<button type="button" class="gt mgt" data-g="'+g[0]+'" aria-pressed="false">'+g[1]+'</button>').join('')
     + '</div></div>'
-    + '<div class="sec"><div class="cb cb-n">공단 특화</div>';
+    ;
+  let nhm = '<div class="blk" data-key="공단특화"><button type="button" class="cb" aria-pressed="false">공단특화</button>';
   DATA.nhis.forEach((t,i)=>{ const u=(DATA.nhisUrls||[])[i];
-    h += u ? '<a class="li" href="'+esc(u)+'" target="_blank" rel="noopener"><span class="li-n">'+esc(t)+'</span>'+ARROW+'</a>'
+    nhm += u ? '<a class="li" href="'+esc(u)+'" target="_blank" rel="noopener"><span class="li-n">'+esc(t)+'</span>'+ARROW+'</a>'
            : '<div class="li"><span class="li-n">'+esc(t)+'</span><span class="soon">링크 URL 확인 필요</span></div>'; });
-  h += '</div>';
+  nhm += '</div>';
   ['ai','lead','job'].forEach(g=>{
-    h += '<div class="grpm" data-g="'+g+'">';
+    h += '<div class="grpm" data-g="'+g+'">'+(g==='job'?nhm:'');
     DATA.rows.filter(r=>r.g===g).forEach(r=>{
       h += '<div class="blk" data-key="'+esc(r.key)+'"><button type="button" class="cb" aria-pressed="false">'+esc(r.key)+'</button>';
       r.boxes.forEach(b=>{ h += moItem(b); });
