@@ -50,10 +50,10 @@ a.bx:hover{border-color:#0066FF}
 #mo h1{font-size:22px;line-height:1.4;font-weight:700}
 #mo h2{font-size:18px;line-height:1.4;font-weight:700}
 .mgt{font-size:14px;min-height:44px;border-radius:999px}
-.fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;padding:4px;gap:4px;background:#fff;border:1px solid #C2C4C8;border-radius:999px;box-shadow:0 4px 16px rgba(23,23,25,.16)}
-.fab button{font:700 14px/1 Pretendard,"Noto Sans KR",sans-serif;min-height:44px;min-width:64px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:#171719;cursor:pointer}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fab{flex:none;display:flex;padding:3px;gap:2px;background:#fff;border:1px solid #C2C4C8;border-radius:999px}
+.fab button{font:700 14px/1 Pretendard,"Noto Sans KR",sans-serif;min-height:40px;min-width:56px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#171719;cursor:pointer}
 .fab button[aria-pressed="true"]{background:#0066FF;color:#fff}
-#mo{padding-bottom:96px}
 .tabs{position:sticky;top:0;z-index:10;background:#fff;margin:-8px -16px;padding:8px 16px;border-bottom:1px solid #EAEBEC;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .tab{font:700 15px/1.4 Pretendard,"Noto Sans KR",sans-serif;border-radius:999px;cursor:pointer;min-height:48px;border:1px solid #C2C4C8;background:#fff;color:#171719}
 .tab-on{background:#0066FF;border-color:#0066FF;color:#fff}
@@ -163,7 +163,7 @@ function moItem(b){
              : '<div class="li" data-s="'+b.s+'">'+tag+'<span class="li-n">'+esc(b.n)+'</span><span class="soon">업데이트 예정</span></div>';
 }
 function buildMO(){
-  let h = '<h1>AI 교육 콘텐츠 로드맵</h1>'
+  let h = '<div class="mh"><h1>AI 교육 콘텐츠 로드맵</h1><div class="fab" role="group" aria-label="과정 단계 보기"><button type="button" id="fabB" aria-pressed="false">기초</button><button type="button" id="fabA" aria-pressed="false">심화</button></div></div>'
     + '<div class="tabs"><div class="gtabs" style="grid-column:1 / -1">'
     + GRPS.map(g=>'<button type="button" class="gt mgt" data-g="'+g[0]+'" aria-pressed="false">'+g[1]+'</button>').join('')
     + '</div></div>'
@@ -183,9 +183,6 @@ function buildMO(){
     h += '</div>';
   });
   const mo = document.getElementById('mo'); mo.innerHTML = h;
-  const fab = document.createElement('div'); fab.className='fab'; fab.setAttribute('role','group'); fab.setAttribute('aria-label','과정 단계 보기');
-  fab.innerHTML = '<button type="button" id="fabB" aria-pressed="false">기초</button><button type="button" id="fabA" aria-pressed="false">심화</button>';
-  mo.appendChild(fab);
   document.getElementById('fabB').onclick = ()=>{ stage = stage==='basic'?'all':'basic'; sync(); };
   document.getElementById('fabA').onclick = ()=>{ stage = stage==='adv'?'all':'adv'; sync(); };
   mo.querySelectorAll('.mgt').forEach(btn=>{
